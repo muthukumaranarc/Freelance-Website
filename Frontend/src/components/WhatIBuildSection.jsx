@@ -1,4 +1,6 @@
 import './WhatIBuildSection.css';
+import port from '../assets/Portfolio.png';
+import land from '../assets/Landing.png';
 
 const WhatIBuildSection = () => {
   return (
@@ -20,7 +22,8 @@ const WhatIBuildSection = () => {
         <div className="wib-cards">
           {/* Card 1 — Portfolio Websites */}
           <div className="wib-card">
-            <div className="wib-card-icon-wrapper">
+            <img src={port} alt="Portfolio Website" />
+            {/* <div className="wib-card-icon-wrapper">
               <svg className="wib-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
                 <line x1="8" y1="21" x2="16" y2="21"/>
@@ -34,12 +37,13 @@ const WhatIBuildSection = () => {
             <p className="wib-card-desc">
               Showcase your work with a stunning, responsive portfolio that 
               highlights your skills, projects, and personal brand.
-            </p>
+            </p> */}
           </div>
 
           {/* Card 2 — Landing Pages */}
           <div className="wib-card">
-            <div className="wib-card-icon-wrapper">
+            <img src={land} alt="Landing Page" />
+            {/* <div className="wib-card-icon-wrapper">
               <svg className="wib-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2L2 7l10 5 10-5-10-5z"/>
                 <path d="M2 17l10 5 10-5"/>
@@ -50,7 +54,7 @@ const WhatIBuildSection = () => {
             <p className="wib-card-desc">
               High-converting landing pages designed to capture leads, 
               promote your services, and drive business growth.
-            </p>
+            </p> */}
           </div>
         </div>
 

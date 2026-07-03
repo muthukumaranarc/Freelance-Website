@@ -3,7 +3,7 @@
   justify-content: center;
   align-items: center;
   min-height: calc(100vh - 80px);
-  margin-top: 80px;
+  margin-top: 60px;
   background-color: var(--bg-cream);
   padding: 60px 10%;
   position: relative;
@@ -39,7 +39,7 @@
   color: var(--text-light);
   font-size: 2.8rem;
   font-weight: 800;
-  border-radius: 8px;
+  border-radius: 15px;
   padding: 2px 18px;
   transform: rotate(-1.5deg);
   margin-bottom: 25px;
@@ -54,14 +54,14 @@
   font-size: 1.1rem;
   color: var(--primary-color);
   opacity: 0.9;
-  margin-bottom: 35px;
+  margin-bottom: 30px;
   max-width: 480px;
 }
 
 .hero-buttons {
   display: flex;
   gap: 15px;
-  margin-bottom: 40px;
+  margin-bottom: 30px;
 }
 
 .btn {
@@ -139,9 +139,9 @@
   bottom: 2%;
   right: 13%;
   width: 75%;
-  height: 85%;
+  height: 90%;
   background-color: var(--primary-color);
-  border-radius: 24px;
+  border-radius: 35px;
   z-index: 1;
 }
 

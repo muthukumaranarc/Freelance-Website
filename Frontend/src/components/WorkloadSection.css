@@ -32,7 +32,7 @@
   margin-bottom: 10px;
 }
 
-.workload-badge::after {
+/* .workload-badge::after {
   content: '';
   display: block;
   width: 36px;
@@ -40,7 +40,7 @@
   background-color: var(--accent-color);
   margin: 10px auto 0;
   border-radius: 4px;
-}
+} */
 
 .workload-title {
   font-size: 2.8rem;

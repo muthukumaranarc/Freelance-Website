@@ -39,11 +39,11 @@
   background-color: #034334;
   color: #ffffff;
   padding: 14px 28px;
-  border-radius: 20px;
+  border-radius: 15px;
   font-size: 1.1rem;
   font-weight: 700;
   transition: var(--transition);
-  box-shadow: 0 4px 12px rgba(255, 114, 94, 0.2);
+  box-shadow: 0 4px 12px #03433474;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -81,11 +81,11 @@
   transition: var(--transition);
 }
 
-.review-card-custom:hover {
+/* .review-card-custom:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
   border-color: #999999;
-}
+} */
 
 .rating-container-custom {
   display: flex;

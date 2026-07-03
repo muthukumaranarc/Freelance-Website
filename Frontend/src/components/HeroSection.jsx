@@ -16,7 +16,7 @@ const HeroSection = () => {
           </div>
           <p className="hero-desc">I build modern websites and web applications that help businesses grow, attract customers, and create a strong online presence.</p>
           <div className="hero-buttons">
-            <a href="#contact" className="btn btn-primary">Start a Project</a>    
+            <a href="#services" className="btn btn-primary">Start a Project</a>    
             <a href="#projects" className="btn btn-secondary">View My Work</a>
           </div>
           <div className="hero-features">

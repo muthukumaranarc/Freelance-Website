@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   width: 100%;
-  height: 80px;
+  height: 70px;
   background-color: rgba(250, 247, 242, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -71,6 +71,7 @@
   display: flex;
   align-items: center;
   gap: 30px;
+  transition: gap 0.3s ease-in-out;
 }
 
 .nav-links a {
@@ -120,21 +121,36 @@
 }
 
 .nave-bar.shrunk {
-  top: 12px;
-  left: 40%;
+  top: 8px;
+  left: 25%;
   right: 12px;
-  width: calc(60% - 12px);
+  width: calc(50%);
   border-radius: 16px;
   border-bottom-color: transparent;
   gap: 20px;
-  padding: 0 20px;
-  height: 80px;
+  padding: 0 15px;
   box-shadow: 0 4px 20px rgba(3, 67, 52, 0.12);
-  background-color: rgba(235, 232, 226, 0.95);
+  background-color: rgba(235, 232, 226, 0.476);
 }
 
 .nave-bar.shrunk .nav-links {
-  gap: 14px;
+  gap: 15px;
+}
+
+
+.nave-bar.shrunk .nav-links a{
+  gap: 15px;
+  font-size: 12px;
+}
+
+.nave-bar.shrunk .logo {
+  padding: 6px 14px;
+  border-radius: 12px;
+}
+
+.nave-bar.shrunk .nav-cta {
+  font-size: 12px;
+  padding: 8px 18px;
 }
 
 /* Responsive navbar */
