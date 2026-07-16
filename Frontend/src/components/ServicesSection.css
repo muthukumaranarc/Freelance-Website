@@ -3,7 +3,16 @@
   flex-direction: column;
   align-items: center;
   padding: 80px 0 0;
-  background-color: var(--bg-cream);
+  background-color: var(--primary-color);
+}
+
+.services-header-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1350px; /* matches cards container */
+  padding: 0 20px 40px;
+  display: flex;
+  justify-content: center;
 }
 
 .services-header {
@@ -12,12 +21,11 @@
   align-items: center;
   text-align: center;
   max-width: 800px;
-  padding: 0 10% 40px;
   width: 100%;
 }
 
 .services-badge {
-  color: var(--primary-color);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 1px;
@@ -28,55 +36,122 @@
 .services-title {
   font-size: 2.8rem;
   font-weight: 800;
-  color: var(--primary-color);
+  color: var(--text-light);
   margin-bottom: 15px;
   line-height: 1.2;
 }
 
 .services-desc {
   font-size: 1.1rem;
-  color: var(--primary-color);
+  color: var(--text-light);
   opacity: 0.85;
   margin-bottom: 30px;
 }
 
+.services-toggle-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  margin-top: 20px;
+}
+
 /* Toggle Bar styling matching screenshot */
 .services-toggle-bar {
+  position: relative;
   display: inline-flex;
   background-color: var(--primary-dark);
   padding: 6px;
   border-radius: 30px;
-  gap: 4px;
   box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.toggle-indicator {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 3);
+  background-color: var(--bg-cream);
+  border-radius: 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
 }
 
 .toggle-btn {
+  position: relative;
+  z-index: 2;
   background: transparent;
   border: none;
   color: rgba(255, 255, 255, 0.7);
-  padding: 12px 28px;
+  padding: 12px 0;
+  width: 130px; /* Fixed equal widths */
+  text-align: center;
   font-size: 1.05rem;
   font-weight: 600;
   border-radius: 24px;
   cursor: pointer;
-  transition: var(--transition);
+  transition: color 0.3s ease;
 }
 
 .toggle-btn.active {
-  background-color: var(--primary-color);
-  color: #ffffff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  color: var(--primary-color);
 }
 
 .toggle-btn:hover:not(.active) {
   color: #ffffff;
 }
 
-/* Cards Wrapper with Dark Green Background */
+/* Pay After Project Completion Box */
+.pay-after-box {
+  position: absolute;
+  right: 20px;
+  bottom: 40px; /* Aligns vertically near the toggle bar */
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.shield-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pay-after-text {
+  color: var(--text-light);
+}
+
+.pay-after-text strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.pay-after-text span {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* Cards Wrapper */
 .services-cards-wrapper {
-  background-color: var(--primary-color);
   width: 100%;
-  padding: 80px 10%;
+  padding: 40px 10% 80px;
   display: flex;
   justify-content: center;
 }
@@ -98,7 +173,7 @@
 /* Card Styling */
 .service-card {
   background-color: var(--bg-cream);
-  border-radius: 24px;
+  border-radius: 16px;
   padding: 30px 25px;
   display: flex;
   flex-direction: column;
@@ -106,11 +181,6 @@
   position: relative;
   transition: var(--transition);
 }
-
-/* .service-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-} */
 
 .card-header {
   margin-bottom: 12px;
@@ -158,7 +228,7 @@
   color: #ffffff;
   text-align: center;
   padding: 14px;
-  border-radius: 12px;
+  border-radius: 8px;
   font-weight: 700;
   font-size: 1.1rem;
   margin-bottom: 20px;
@@ -206,8 +276,6 @@
   background-color: var(--accent-color);
   color: white;
   border-radius: 50%;
-  font-size: 9px;
-  font-weight: bold;
   flex-shrink: 0;
   margin-top: 3px;
 }
@@ -220,6 +288,19 @@
 }
 
 /* Responsive design */
+@media (max-width: 1100px) {
+  .pay-after-box {
+    position: relative;
+    right: 0;
+    top: 0;
+    transform: none;
+    margin-top: 20px;
+  }
+  .services-toggle-container {
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 991px) {
   .services-cards {
     grid-template-columns: 1fr;

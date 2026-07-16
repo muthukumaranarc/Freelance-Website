@@ -1,0 +1,234 @@
+.success-page-container {
+  min-height: 100vh;
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+  padding: 40px 10%;
+  display: flex;
+  flex-direction: column;
+}
+
+.success-content {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+
+/* Left Column */
+.success-heading {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.success-intro {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.5;
+  margin-bottom: 40px;
+  max-width: 90%;
+}
+
+.timeline-heading {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.success-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  position: relative;
+}
+
+/* Vertical line connecting the timeline steps */
+.success-timeline::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 30px;
+  left: 11px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+  z-index: 1;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.timeline-icon.filled {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.timeline-icon.outline {
+  background-color: var(--primary-dark);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.timeline-content h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.timeline-content p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* Right Column */
+.order-summary-card {
+  background-color: var(--bg-cream);
+  border-radius: 16px;
+  padding: 50px 40px;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.big-check-icon {
+  width: 70px;
+  height: 70px;
+  background-color: var(--accent-hover); /* A slightly darker orange matching image */
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.order-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.order-desc {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.4;
+  margin-bottom: 30px;
+}
+
+.order-details-box {
+  width: 100%;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 20px;
+  font-size: 0.95rem;
+}
+
+.detail-label {
+  color: #666;
+  font-weight: 600;
+}
+
+.detail-value {
+  color: #222;
+}
+
+.highlight-row {
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  padding-bottom: 15px;
+  margin-bottom: 5px;
+}
+
+.highlight-row .detail-label {
+  color: #000;
+  font-weight: 800;
+}
+
+.highlight-row .detail-value {
+  font-weight: 800;
+  color: #000;
+}
+
+.action-buttons {
+  width: 100%;
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn-whatsapp,
+.btn-phone {
+  flex: 1;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.btn-whatsapp {
+  background-color: var(--accent-color);
+  color: #fff;
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-phone {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.btn-phone:hover {
+  background-color: #f9f9f9;
+}
+
+.order-footer-text {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 25px;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .success-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

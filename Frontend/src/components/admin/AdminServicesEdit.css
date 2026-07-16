@@ -1,0 +1,327 @@
+.admin-services-edit {
+  background: var(--card-bg, #ffffff);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.admin-services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color, #eaeaea);
+  padding-bottom: 16px;
+  gap: 16px;
+}
+
+.admin-services-header h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-color, #111111);
+  margin: 0 0 4px 0;
+}
+
+.admin-services-header p {
+  font-size: 0.9rem;
+  color: #666666;
+  margin: 0;
+}
+
+.add-plan-btn {
+  background: #0070f3;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.add-plan-btn:hover {
+  background: #0051a8;
+}
+
+.services-admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eaeaea;
+  padding-bottom: 10px;
+}
+
+.services-admin-tab {
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #666666;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.services-admin-tab:hover {
+  color: #0070f3;
+}
+
+.services-admin-tab.active {
+  color: #0070f3;
+  border-bottom-color: #0070f3;
+}
+
+.admin-plans-container {
+  margin-top: 20px;
+}
+
+.admin-plans-empty {
+  padding: 40px;
+  text-align: center;
+  border: 2px dashed #cccccc;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: #666666;
+}
+
+.admin-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.admin-plan-card {
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  padding: 20px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.admin-plan-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.admin-plan-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.admin-plan-card-header h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111111;
+}
+
+.admin-plan-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0070f3;
+}
+
+.admin-plan-subtext {
+  font-size: 0.8rem;
+  color: #777777;
+}
+
+.order-badge {
+  background: #f0f0f0;
+  color: #555555;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.admin-plan-desc {
+  font-size: 0.85rem;
+  color: #555555;
+  margin: 0 0 16px 0;
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
+.admin-plan-features-summary {
+  margin-bottom: 16px;
+  background: #fafafa;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.admin-plan-features-summary strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #333333;
+}
+
+.admin-plan-features-summary ul {
+  margin: 0;
+  padding-left: 16px;
+  color: #555555;
+}
+
+.admin-plan-features-summary li {
+  margin-bottom: 4px;
+}
+
+.admin-plan-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.plan-edit-btn {
+  flex: 1;
+  background: none;
+  border: 1px solid #0070f3;
+  color: #0070f3;
+  padding: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.plan-edit-btn:hover {
+  background: #0070f3;
+  color: #ffffff;
+}
+
+.plan-delete-btn {
+  background: none;
+  border: 1px solid #ffccd2;
+  color: #d32f2f;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.plan-delete-btn:hover {
+  background: #ffebee;
+}
+
+/* Modal Form Styles */
+.admin-edit-row {
+  display: flex;
+  gap: 16px;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-2 {
+  flex: 2;
+}
+
+.flex-half {
+  flex: 0.5;
+}
+
+.admin-edit-field select {
+  padding: 10px 14px;
+  border: 1px solid var(--border-color, #cccccc);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: #ffffff;
+  color: #111111;
+  font-family: inherit;
+  width: 100%;
+}
+
+.features-builder-section {
+  margin-top: 12px;
+  border: 1px solid #eaeaea;
+  padding: 16px;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.features-builder-section > label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.feature-add-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.feature-add-input-row input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.feature-add-input-row button {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 0 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.feature-add-input-row button:hover {
+  background: #111;
+}
+
+.builder-features-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.builder-feature-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+.delete-feature-item-btn {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.delete-feature-item-btn:hover {
+  color: #ff3333;
+  background: #ffe6e6;
+}

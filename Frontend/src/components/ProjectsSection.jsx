@@ -1,45 +1,6 @@
-import React, { useRef, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
+import { fetchProjects } from '../api/client';
 import './ProjectsSection.css';
-
-/* ─── Project data (all 4 used in both rows) ─── */
-const allProjects = [
-  {
-    id: 1,
-    title: 'E-Commerce Platform',
-    description: 'A fully functional online store with advanced search, secure checkout, and vendor management.',
-    image: '/project_ecommerce.png',
-    siteUrl: '#',
-    codeUrl: '#'
-  },
-  {
-    id: 2,
-    title: 'SaaS Analytics Dashboard',
-    description: 'A data-intensive monitoring tool with custom reporting, interactive charts, and real-time alerts.',
-    image: '/project_dashboard.png',
-    siteUrl: '#',
-    codeUrl: '#'
-  },
-  {
-    id: 3,
-    title: 'Task Management System',
-    description: 'A scalable task scheduling server supporting concurrent operations and task dependency.',
-    image: '/project_task_manager.png',
-    siteUrl: '#',
-    codeUrl: '#'
-  },
-  {
-    id: 4,
-    title: 'Corporate Branding Website',
-    description: 'A stunning corporate website with brand identity, animated sections and dynamic query forms.',
-    image: '/project_corporate.png',
-    siteUrl: '#',
-    codeUrl: '#'
-  }
-];
-
-/* Row 1 = normal order, Row 2 = reversed for visual variety */
-const row1Projects = allProjects;
-const row2Projects = [...allProjects].reverse();
 
 /* ─── Single project card ─── */
 const ProjectCard = ({ project, uid }) => (
@@ -97,7 +58,7 @@ const ProjectCard = ({ project, uid }) => (
    Resetting at the boundary is invisible because every set looks identical.
    ───────────────────────────────────────────────────────────────── */
 const REPEATS = 4;   // number of times the set is duplicated in the track
-const SPEED   = 0.55; // px per animation frame
+const SPEED   = 0.9; // px per animation frame
 
 const InfiniteRow = ({ rowProjects, direction }) => {
   const wrapperRef   = useRef(null);
@@ -229,21 +190,49 @@ const InfiniteRow = ({ rowProjects, direction }) => {
 };
 
 /* ─── Main Section ─── */
-const ProjectsSection = () => (
-  <section id="projects" className="projects-section">
-    <div className="projects-section-header">
-      <h2 className="projects-section-title">My Works</h2>
-      <p className="projects-section-subtitle">
-        Explore a selection of my latest projects, showcasing modern design, clean code, and real-world functionality.
-      </p>
-    </div>
+const ProjectsSection = () => {
+  const [projects, setProjects] = useState([]);
+  const [loadingProj, setLoadingProj] = useState(true);
+  const [projError, setProjError] = useState(false);
 
-    {/* Row 1 — left to right */}
-    <InfiniteRow rowProjects={row1Projects} direction="ltr" />
+  useEffect(() => {
+    let cancelled = false;
+    fetchProjects()
+      .then((data) => {
+        if (!cancelled) {
+          setProjects(data);
+          setLoadingProj(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setProjError(true);
+          setLoadingProj(false);
+        }
+      });
+    return () => { cancelled = true; };
+  }, []);
 
-    {/* Row 2 — right to left */}
-    <InfiniteRow rowProjects={row2Projects} direction="rtl" />
-  </section>
-);
+  return (
+    <section id="projects" className="projects-section">
+      <div className="projects-section-header">
+        <h2 className="projects-section-title">My Works</h2>
+        <p className="projects-section-subtitle">
+          Explore a selection of my latest projects, showcasing modern design, clean code, and real-world functionality.
+        </p>
+      </div>
+
+      {loadingProj ? (
+        <div style={{ padding: '40px 0', textAlign: 'center', color: '#888' }}>Loading projects...</div>
+      ) : projError ? (
+        <div style={{ padding: '40px 0', textAlign: 'center', color: '#888' }}>
+          Unable to load projects. Make sure the backend is running.
+        </div>
+      ) : projects.length > 0 ? (
+        <InfiniteRow rowProjects={projects} direction="rtl" />
+      ) : null}
+    </section>
+  );
+};
 
 export default ProjectsSection;

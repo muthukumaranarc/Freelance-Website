@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './ContactSection.css';
+import { fetchContact } from '../api/client';
 
 // Import social assets
 import instagram from '../assets/Instagram.png';
@@ -14,6 +15,42 @@ const ContactSection = () => {
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
+  const [contactData, setContactData] = useState({
+    instagramUrl: 'https://www.instagram.com/m.muthukumaran_55',
+    linkedinUrl: 'https://www.linkedin.com/in/muthukumaranarc00',
+    emailAddress: 'muthukumaran.freelance@gmail.com',
+    whatsappUrl: 'https://wa.me/8610760407'
+  });
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    fetchContact()
+      .then(data => {
+        if (data) {
+          setContactData(data);
+        }
+      })
+      .catch(err => console.error('Failed to load contact info', err));
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(contactData.emailAddress);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = contactData.emailAddress;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 3000);
+    } catch (err) {
+      console.error('Failed to copy email', err);
+    }
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -31,10 +68,10 @@ const ContactSection = () => {
   };
 
   const socials = [
-    { name: 'Instagram', icon: instagram, url: 'https://instagram.com' },
-    { name: 'LinkedIn', icon: linkedin, url: 'https://linkedin.com' },
-    { name: 'Email', icon: mail, url: 'mailto:muthu@example.com' },
-    { name: 'WhatsApp', icon: whatsapp, url: 'https://wa.me/1234567890' }
+    { name: 'Instagram', icon: instagram, url: contactData.instagramUrl },
+    { name: 'LinkedIn', icon: linkedin, url: contactData.linkedinUrl },
+    { name: 'Email', icon: mail, url: `mailto:${contactData.emailAddress}` },
+    { name: 'WhatsApp', icon: whatsapp, url: contactData.whatsappUrl }
   ];
 
   return (
@@ -57,6 +94,19 @@ const ContactSection = () => {
               </a>
             ))}
           </div>
+
+          <div
+            className="copy-mail-note"
+            onClick={handleCopyEmail}
+            title="Click to copy"
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleCopyEmail(); }}
+          >
+            {copied ? 'Copied to clipboard!' : 'Click to copy: '}
+            <span className="copy-mail-address">{contactData.emailAddress}</span>
+          </div>
+
         </div>
 
         <div className="contact-right">

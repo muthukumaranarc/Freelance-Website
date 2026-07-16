@@ -2,7 +2,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--bg-cream);
+  background-color: #ffffff;
   padding: 80px 10%;
   position: relative;
   overflow: hidden;

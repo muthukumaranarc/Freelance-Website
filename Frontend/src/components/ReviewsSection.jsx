@@ -58,22 +58,23 @@ const initialReviews = [
   }
 ];
 
-const STAR_COLORS = ['#0026e6', '#9327e2', '#f39c12', '#5fa85f'];
-
-const RATING_LABELS = ['', 'Terrible', 'Poor', 'Okay', 'Good', 'Excellent'];
-
 const ReviewsSection = () => {
   const [reviewList, setReviewList] = useState(initialReviews);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalToggle, setModalToggle] = useState('landing');
+  const [modalStep, setModalStep] = useState(1);
 
-  // Form State
-  const [name, setName] = useState('');
-  const [status, setStatus] = useState('Working');
-  const [companyOrStudying, setCompanyOrStudying] = useState('');
+  const [formData, setFormData] = useState({
+    name: '',
+    about: '',
+    review: ''
+  });
+
+  const [profilePicture, setProfilePicture] = useState(null);
+  const [projectId, setProjectId] = useState('');
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
-  const [reviewText, setReviewText] = useState('');
-  const [photo, setPhoto] = useState(null);
+  const [stepErrors, setStepErrors] = useState({});
 
   const renderStars = (ratingVal, color) => {
     const stars = [];
@@ -87,51 +88,88 @@ const ReviewsSection = () => {
     return stars;
   };
 
-  const handlePhotoChange = (e) => {
-    if (e.target.files && e.target.files[0]) {
-      setPhoto(URL.createObjectURL(e.target.files[0]));
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (stepErrors[name]) {
+      setStepErrors((prev) => ({ ...prev, [name]: '' }));
     }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (!name || !companyOrStudying || !reviewText || !rating) {
-      alert('Please fill out all required fields and select a star rating.');
-      return;
+  const handleProfilePictureChange = (e) => {
+    if (e.target.files && e.target.files[0]) {
+      setProfilePicture(URL.createObjectURL(e.target.files[0]));
     }
+  };
 
-    const randomColor = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
-    const roleText = status === 'Working' ? companyOrStudying : `Student at ${companyOrStudying}`;
+  const validateStep1 = () => {
+    const errors = {};
+    if (!formData.name.trim()) errors.name = 'Name is required';
+    if (!formData.about.trim()) errors.about = 'About is required';
+    if (!formData.review.trim()) errors.review = 'Review is required';
+    setStepErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
 
+  const validateStep2 = () => {
+    const errors = {};
+    if (!projectId.trim()) errors.projectId = 'Project ID is required';
+    if (!rating) errors.rating = 'Rating is required';
+    setStepErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleNext = () => {
+    if (modalStep === 1) {
+      if (validateStep1()) {
+        setStepErrors({});
+        setModalStep(2);
+      }
+    } else if (modalStep === 2) {
+      if (validateStep2()) {
+        setStepErrors({});
+        setModalStep(3);
+      }
+    }
+  };
+
+  const handlePrevious = () => {
+    setStepErrors({});
+    if (modalStep === 2) {
+      setModalStep(1);
+    } else if (modalStep === 3) {
+      setModalStep(2);
+    }
+  };
+
+  const handleFinish = () => {
     const newReview = {
       id: Date.now(),
-      name,
-      role: roleText,
-      rating: parseInt(rating),
-      starColor: randomColor,
-      text: reviewText,
-      avatar: photo
+      name: formData.name,
+      role: formData.about,
+      rating: rating,
+      starColor: '#034334',
+      text: formData.review,
+      avatar: profilePicture
     };
-
     setReviewList([newReview, ...reviewList]);
-
-    // Reset Form & Close Modal
-    setName('');
-    setStatus('Working');
-    setCompanyOrStudying('');
-    setRating(0);
-    setHoverRating(0);
-    setReviewText('');
-    setPhoto(null);
-    setIsModalOpen(false);
+    closeModal();
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
+    setFormData({ name: '', about: '', review: '' });
+    setModalToggle('landing');
+    setModalStep(1);
+    setProfilePicture(null);
+    setProjectId('');
+    setRating(0);
+    setHoverRating(0);
+    setStepErrors({});
   };
 
-  // Helper to split array into 3 columns dynamically for masonry
+  const activeRating = hoverRating || rating;
+
   const getColumns = () => {
     const col1 = [];
     const col2 = [];
@@ -151,8 +189,6 @@ const ReviewsSection = () => {
   };
 
   const [col1, col2, col3] = getColumns();
-
-  const activeRating = hoverRating || rating;
 
   return (
     <section id="reviews" className="reviews-section">
@@ -235,118 +271,167 @@ const ReviewsSection = () => {
       {/* Modal Popup */}
       {isModalOpen && (
         <div className="modal-backdrop" onClick={(e) => { if (e.target === e.currentTarget) closeModal(); }}>
-          <div className="modal-content">
-            <div className="modal-header">
-              <h3>Share Your Feedback</h3>
-              <button className="close-modal-btn" onClick={closeModal}>×</button>
+          <div className="trust-modal-content">
+            <div className="trust-progress-bar">
+              <div
+                className="trust-progress-fill"
+                style={{ width: modalStep === 1 ? '30%' : modalStep === 2 ? '65%' : '100%' }}
+              ></div>
             </div>
-            <form onSubmit={handleSubmit} className="review-form">
-              <div className="form-group">
-                <label>Full Name *</label>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Kumar"
-                  required
-                />
-              </div>
 
-              <div className="form-group">
-                <label>Are you working or studying? *</label>
-                <div className="radio-group">
-                  <label className="radio-label">
-                    <input
-                      type="radio"
-                      name="status"
-                      value="Working"
-                      checked={status === 'Working'}
-                      onChange={() => {
-                        setStatus('Working');
-                        setCompanyOrStudying('');
-                      }}
-                    />
-                    Working
-                  </label>
-                  <label className="radio-label">
-                    <input
-                      type="radio"
-                      name="status"
-                      value="Studying"
-                      checked={status === 'Studying'}
-                      onChange={() => {
-                        setStatus('Studying');
-                        setCompanyOrStudying('');
-                      }}
-                    />
-                    Studying
-                  </label>
+            <h2 className="trust-modal-title">Trust &amp; Transparency</h2>
+            <p className="trust-modal-subtitle">Honest feedback from verified clients.</p>
+
+            {/* Step 1: Basic Info */}
+            {modalStep === 1 && (
+              <>
+                <div className="trust-toggle-row">
+                  <span className={`trust-toggle-label ${modalToggle === 'landing' ? 'active' : ''}`}>Landing page</span>
+                  <button
+                    className="trust-toggle-switch"
+                    onClick={() => setModalToggle((prev) => (prev === 'landing' ? 'portfolio' : 'landing'))}
+                    type="button"
+                  >
+                    <span className={`trust-toggle-knob ${modalToggle === 'portfolio' ? 'right' : ''}`}></span>
+                  </button>
+                  <span className={`trust-toggle-label ${modalToggle === 'portfolio' ? 'active' : ''}`}>Portfolio</span>
                 </div>
-              </div>
 
-              <div className="form-group">
-                <label>
-                  {status === 'Working' ? 'Name of the Company *' : 'What are you studying? *'}
-                </label>
-                <input
-                  type="text"
-                  value={companyOrStudying}
-                  onChange={(e) => setCompanyOrStudying(e.target.value)}
-                  placeholder={status === 'Working' ? 'e.g. Spark tex / CEO of EcoSys' : 'e.g. B.Tech IT / Computer Science'}
-                  required
-                />
-              </div>
-
-              {/* ── Interactive Star Rating ── */}
-              <div className="form-group">
-                <label>Your Rating *</label>
-                <div className="star-picker-wrapper">
-                  <div className="star-picker">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <button
-                        key={star}
-                        type="button"
-                        className={`star-btn ${star <= activeRating ? 'star-active' : ''}`}
-                        onClick={() => setRating(star)}
-                        onMouseEnter={() => setHoverRating(star)}
-                        onMouseLeave={() => setHoverRating(0)}
-                        aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
-                      >
-                        ★
-                      </button>
-                    ))}
+                <form className="trust-form" onSubmit={(e) => e.preventDefault()}>
+                  <div className="trust-form-group">
+                    <label className="trust-form-label">Name:</label>
+                    <input
+                      type="text"
+                      name="name"
+                      className={`trust-form-input ${stepErrors.name ? 'trust-input-error' : ''}`}
+                      value={formData.name}
+                      onChange={handleInputChange}
+                    />
+                    {stepErrors.name && <span className="trust-error-text">{stepErrors.name}</span>}
                   </div>
-                  <span className="star-label">
-                    {activeRating ? RATING_LABELS[activeRating] : 'Tap a star to rate'}
-                  </span>
+
+                  <div className="trust-form-group">
+                    <label className="trust-form-label">About:</label>
+                    <input
+                      type="text"
+                      name="about"
+                      className={`trust-form-input ${stepErrors.about ? 'trust-input-error' : ''}`}
+                      value={formData.about}
+                      onChange={handleInputChange}
+                    />
+                    {stepErrors.about && <span className="trust-error-text">{stepErrors.about}</span>}
+                  </div>
+
+                  <div className="trust-form-group">
+                    <label className="trust-form-label">Review:</label>
+                    <textarea
+                      name="review"
+                      className={`trust-form-textarea ${stepErrors.review ? 'trust-input-error' : ''}`}
+                      rows={4}
+                      value={formData.review}
+                      onChange={handleInputChange}
+                    />
+                    {stepErrors.review && <span className="trust-error-text">{stepErrors.review}</span>}
+                  </div>
+
+                  <div className="trust-form-actions">
+                    <button type="button" className="trust-dismiss-btn" onClick={closeModal}>Dismiss</button>
+                    <button type="button" className="trust-next-btn" onClick={handleNext}>Next</button>
+                  </div>
+                </form>
+              </>
+            )}
+
+            {/* Step 2: Profile & Rating */}
+            {modalStep === 2 && (
+              <>
+                <div className="trust-step2-layout">
+                  <div className="trust-avatar-section">
+                    <div className="trust-avatar-circle">
+                      {profilePicture ? (
+                        <img src={profilePicture} alt="Profile" className="trust-avatar-img" />
+                      ) : (
+                        <svg className="trust-avatar-placeholder" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <circle cx="40" cy="40" r="39" stroke="#034334" strokeWidth="2"/>
+                          <circle cx="40" cy="30" r="12" stroke="#034334" strokeWidth="2"/>
+                          <path d="M16 68c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="#034334" strokeWidth="2" strokeLinecap="round"/>
+                        </svg>
+                      )}
+                    </div>
+                    <p className="trust-avatar-text">Add your profile picture</p>
+                    <label className="trust-add-btn">
+                      Add
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleProfilePictureChange}
+                        className="trust-file-input"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="trust-step2-fields">
+                    <div className="trust-form-group">
+                      <label className="trust-form-label">Project ID:</label>
+                      <input
+                        type="text"
+                        className={`trust-form-input ${stepErrors.projectId ? 'trust-input-error' : ''}`}
+                        value={projectId}
+                        onChange={(e) => {
+                          setProjectId(e.target.value);
+                          if (stepErrors.projectId) setStepErrors((prev) => ({ ...prev, projectId: '' }));
+                        }}
+                      />
+                      {stepErrors.projectId && <span className="trust-error-text">{stepErrors.projectId}</span>}
+                    </div>
+
+                    <div className="trust-form-group">
+                      <label className="trust-form-label">Rating:</label>
+                      <div className="trust-star-rating">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <button
+                            key={star}
+                            type="button"
+                            className={`trust-star-btn ${star <= activeRating ? 'active' : ''}`}
+                            onClick={() => {
+                              setRating(star);
+                              if (stepErrors.rating) setStepErrors((prev) => ({ ...prev, rating: '' }));
+                            }}
+                            onMouseEnter={() => setHoverRating(star)}
+                            onMouseLeave={() => setHoverRating(0)}
+                            aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
+                          >
+                            ★
+                          </button>
+                        ))}
+                      </div>
+                      {stepErrors.rating && <span className="trust-error-text">{stepErrors.rating}</span>}
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              <div className="form-group">
-                <label>Review Description *</label>
-                <textarea
-                  value={reviewText}
-                  onChange={(e) => setReviewText(e.target.value)}
-                  placeholder="Write your review here..."
-                  rows={4}
-                  required
-                />
-              </div>
+                <div className="trust-form-actions">
+                  <button type="button" className="trust-dismiss-btn" onClick={handlePrevious}>Previous</button>
+                  <button type="button" className="trust-next-btn" onClick={handleNext}>Next</button>
+                </div>
+              </>
+            )}
 
-              <div className="form-group">
-                <label>Profile Picture (Optional)</label>
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handlePhotoChange}
-                />
+            {/* Step 3: Success */}
+            {modalStep === 3 && (
+              <div className="trust-step3">
+                <div className="trust-success-icon">
+                  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="48" fill="#034334"/>
+                    <path d="M30 50L44 64L70 36" stroke="white" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <p className="trust-step3-text">
+                  The Review say created, the review message will start showing in website after the verification.
+                </p>
+                <button type="button" className="trust-finish-btn" onClick={handleFinish}>Finish</button>
               </div>
-
-              <div className="form-actions">
-                <button type="button" className="cancel-btn" onClick={closeModal}>Cancel</button>
-                <button type="submit" className="submit-btn">Post Review</button>
-              </div>
-            </form>
+            )}
           </div>
         </div>
       )}

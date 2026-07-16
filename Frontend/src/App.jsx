@@ -1,30 +1,35 @@
 import React from 'react';
-import NaveBar from './components/NaveBar.jsx';
-import HeroSection from './components/HeroSection.jsx';
-import WhatIBuildSection from './components/WhatIBuildSection.jsx';
-import ProjectsSection from './components/ProjectsSection.jsx';
-import AboutSection from './components/AboutSection.jsx';
-import WorkloadSection from './components/WorkloadSection.jsx';
-import ServicesSection from './components/ServicesSection.jsx';
-import ReviewsSection from './components/ReviewsSection.jsx';
-import ContactSection from './components/ContactSection.jsx';
-import Footer from './components/Footer.jsx';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import LandingPage from './components/LandingPage';
+import SetupSite from './components/SetupSite';
+import SuccessPage from './components/SuccessPage';
+import AdminLogin from './components/admin/AdminLogin';
+import AdminDashboard from './components/admin/AdminDashboard';
+import ProtectedRoute from './components/admin/ProtectedRoute';
 import './App.css';
 
 function App() {
   return (
-    <div className="app-container">
-      <NaveBar />
-      <HeroSection />
-      <WhatIBuildSection />
-      <ProjectsSection />
-      <AboutSection />
-      <WorkloadSection />
-      <ServicesSection />
-      <ReviewsSection />
-      <ContactSection />
-      <Footer />
-    </div>
+    <Router>
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/setup" element={<SetupSite />} />
+        <Route path="/success" element={<SuccessPage />} />
+
+        {/* Admin Routes */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route
+          path="/admin/dashboard"
+          element={
+            <ProtectedRoute>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+      </Routes>
+    </Router>
   );
 }
 

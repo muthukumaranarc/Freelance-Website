@@ -39,7 +39,7 @@ const HeroSection = () => {
             <div className="floating-badge badge-mongodb" title="MongoDB">
               <img src={mangoDB} alt="MongoDB" />
             </div>
-            <div className="floating-badge badge-react" title="React">
+            <div className="floating-badge badge-react" title="ReactJS">
               <img src={reactJS} alt="React" />
             </div>
             <div className="floating-badge badge-springboot" title="SpringBoot">

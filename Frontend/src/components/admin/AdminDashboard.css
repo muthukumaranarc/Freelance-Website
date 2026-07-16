@@ -1,0 +1,355 @@
+.admin-dashboard {
+  min-height: 100vh;
+  background: #f5f7fa;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Top Navbar ── */
+.admin-dash-nav {
+  background: #ffffff;
+  border-bottom: 1px solid #e8eaed;
+  padding: 0 32px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.admin-dash-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-dash-nav-logo {
+  width: 36px;
+  height: 36px;
+  background: #034334;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.admin-dash-nav-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #111111;
+  margin: 0;
+}
+
+.admin-dash-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-dash-view-site {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #034334;
+  text-decoration: none;
+  border: 1.5px solid #034334;
+  transition: background-color 0.2s;
+}
+
+.admin-dash-view-site:hover {
+  background: rgba(3, 67, 52, 0.06);
+}
+
+.admin-dash-logout {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #d14233;
+  background: none;
+  border: 1.5px solid #d14233;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.admin-dash-logout:hover {
+  background: rgba(209, 66, 51, 0.06);
+}
+
+/* ── Body ── */
+.admin-dash-body {
+  flex: 1;
+  padding: 32px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.admin-dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+
+.admin-dash-header h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #111111;
+  margin: 0;
+}
+
+.admin-dash-header span {
+  font-size: 0.9rem;
+  color: #888888;
+  font-weight: 600;
+}
+
+.admin-project-add-btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: #034334;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+
+.admin-project-add-btn:hover {
+  background: #025a44;
+  transform: translateY(-1px);
+}
+
+/* ── Sidebar Layout ── */
+.admin-dash-layout {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.admin-dash-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e8eaed;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.admin-dash-sidebar-header {
+  padding: 16px 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #888888;
+  border-bottom: 1px solid #e8eaed;
+}
+
+.admin-dash-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #333333;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.admin-dash-sidebar-item:hover {
+  background: #f5f7fa;
+}
+
+.admin-dash-sidebar-item.active {
+  background: rgba(3, 67, 52, 0.08);
+  color: #034334;
+  border-right: 3px solid #034334;
+}
+
+.admin-dash-sidebar-item svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ── Main Content Area ── */
+.admin-dash-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Project List ── */
+.admin-project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-project-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #e8eaed;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+
+.admin-project-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+.admin-project-thumb {
+  width: 80px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #f0f0f0;
+  border: 1px solid #e8eaed;
+}
+
+.admin-project-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-project-info h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 4px;
+}
+
+.admin-project-info p {
+  font-size: 0.85rem;
+  color: #888888;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-project-edit-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #034334;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.admin-project-edit-btn:hover {
+  background: #025a44;
+}
+
+.admin-project-delete-btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #ffffff;
+  color: #d14233;
+  border: 1.5px solid #d14233;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.admin-project-delete-btn:hover {
+  background: #fff0ee;
+}
+
+/* ── Loading & Empty States ── */
+.admin-dash-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 0;
+  color: #888888;
+  font-size: 1rem;
+}
+
+.admin-dash-loading::after {
+  content: '';
+  width: 24px;
+  height: 24px;
+  margin-left: 12px;
+  border: 3px solid #e0e0e0;
+  border-top-color: #034334;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.admin-dash-empty {
+  text-align: center;
+  padding: 60px 0;
+  color: #888888;
+}
+
+.admin-dash-empty h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 8px;
+}
+
+.admin-dash-empty p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.admin-project-empty-add {
+  margin-top: 20px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .admin-dash-body {
+    padding: 16px;
+  }
+  .admin-dash-layout {
+    flex-direction: column;
+  }
+  .admin-dash-sidebar {
+    width: 100%;
+  }
+  .admin-dash-nav {
+    padding: 0 16px;
+  }
+  .admin-project-card {
+    flex-wrap: wrap;
+  }
+  .admin-project-thumb {
+    width: 60px;
+    height: 44px;
+  }
+}
