@@ -34,29 +34,23 @@ public class ProjectController {
     }
 
     @GetMapping("/projects")
-    public ResponseEntity<List<Project>> getAllActiveProjects() {
-        List<Project> projects = projectRepository.findByActiveTrueOrderByDisplayOrderAsc();
-        return ResponseEntity.ok(projects);
+    public ResponseEntity<?> getAllActiveProjects() {
+        return disabled();
     }
 
     @GetMapping("/projects/{id}")
     public ResponseEntity<?> getProjectById(@PathVariable String id) {
-        return projectRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        return disabled();
     }
 
     @GetMapping("/admin/projects")
-    public ResponseEntity<List<Project>> getAllProjectsForAdmin() {
-        List<Project> projects = projectRepository.findAllByOrderByDisplayOrderAsc();
-        return ResponseEntity.ok(projects);
+    public ResponseEntity<?> getAllProjectsForAdmin() {
+        return disabled();
     }
 
     @GetMapping("/admin/projects/{id}")
     public ResponseEntity<?> getAdminProject(@PathVariable String id) {
-        return projectRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        return disabled();
     }
 
     @PutMapping("/admin/projects/{id}")
@@ -71,34 +65,7 @@ public class ProjectController {
             @RequestParam(required = false) String readmeContent,
             @RequestParam(defaultValue = "true") boolean active
     ) {
-        return projectRepository.findById(id)
-                .map(existing -> {
-                    existing.setTitle(clean(title));
-                    existing.setDescription(clean(description));
-                    existing.setSiteUrl(clean(siteUrl));
-                    existing.setCodeUrl(clean(codeUrl));
-                    existing.setDisplayOrder(displayOrder);
-                    existing.setReadmeContent(clean(readmeContent));
-                    existing.setActive(active);
-
-                    try {
-                        if (image != null && !image.isEmpty()) {
-                            String base64Img = convertImageToPngBase64(image);
-                            existing.setImage("enc:" + EncryptionUtil.encrypt(base64Img));
-                        }
-                    } catch (IOException e) {
-                        return ResponseEntity.badRequest().body(Map.of("message", "Invalid image file"));
-                    }
-
-                    Map<String, String> errors = validateProject(existing);
-                    if (!errors.isEmpty()) {
-                        return ResponseEntity.badRequest().body(Map.of("errors", errors));
-                    }
-
-                    Project saved = projectRepository.save(existing);
-                    return ResponseEntity.ok(saved);
-                })
-                .orElse(ResponseEntity.notFound().build());
+        return disabled();
     }
 
     @PostMapping("/admin/projects")
@@ -112,42 +79,17 @@ public class ProjectController {
             @RequestParam(required = false) String readmeContent,
             @RequestParam(defaultValue = "true") boolean active
     ) {
-        Project project = new Project();
-        project.setTitle(clean(title));
-        project.setDescription(clean(description));
-        project.setSiteUrl(clean(siteUrl));
-        project.setCodeUrl(clean(codeUrl));
-        project.setDisplayOrder(displayOrder);
-        project.setReadmeContent(clean(readmeContent));
-        project.setActive(active);
-
-        try {
-            String base64Img = convertImageToPngBase64(image);
-            project.setImage("enc:" + EncryptionUtil.encrypt(base64Img));
-        } catch (IOException e) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Invalid image file"));
-        }
-
-        Map<String, String> errors = validateProject(project);
-        if (!errors.isEmpty()) {
-            return ResponseEntity.badRequest().body(Map.of("errors", errors));
-        }
-
-        if (project.getDisplayOrder() == null) {
-            project.setDisplayOrder((int) projectRepository.count() + 1);
-        }
-
-        Project saved = projectRepository.save(project);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+        return disabled();
     }
 
     @DeleteMapping("/admin/projects/{id}")
     public ResponseEntity<?> deleteProject(@PathVariable String id) {
-        if (projectRepository.existsById(id)) {
-            projectRepository.deleteById(id);
-            return ResponseEntity.ok(Map.of("message", "Project deleted successfully"));
-        }
-        return ResponseEntity.notFound().build();
+        return disabled();
+    }
+
+    private ResponseEntity<?> disabled() {
+        return ResponseEntity.status(HttpStatus.GONE)
+                .body(Map.of("message", "Backend content data is disabled"));
     }
 
     private Map<String, String> validateProject(Project project) {

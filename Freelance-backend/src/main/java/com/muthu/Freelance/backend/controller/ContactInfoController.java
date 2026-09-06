@@ -2,6 +2,7 @@ package com.muthu.Freelance.backend.controller;
 
 import com.muthu.Freelance.backend.model.ContactInfo;
 import com.muthu.Freelance.backend.repository.ContactInfoRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
@@ -22,37 +24,17 @@ public class ContactInfoController {
     }
 
     @GetMapping("/contact")
-    public ResponseEntity<ContactInfo> getContactInfo() {
-        List<ContactInfo> all = contactInfoRepository.findAll();
-        if (all.isEmpty()) {
-            // Return mock/default ContactInfo if empty
-            ContactInfo defaultContact = new ContactInfo(
-                "https://www.instagram.com/m.muthukumaran_55",
-                "https://www.linkedin.com/in/muthukumaranarc00",
-                "muthukumaran.freelance@gmail.com",
-                "https://wa.me/8610760407"
-            );
-            return ResponseEntity.ok(defaultContact);
-        }
-        return ResponseEntity.ok(all.get(0));
+    public ResponseEntity<?> getContactInfo() {
+        return disabled();
     }
 
     @PutMapping("/admin/contact")
-    public ResponseEntity<ContactInfo> updateContactInfo(@RequestBody ContactInfo contactInfoDto) {
-        List<ContactInfo> all = contactInfoRepository.findAll();
-        ContactInfo contactInfo;
-        if (all.isEmpty()) {
-            contactInfo = new ContactInfo();
-        } else {
-            contactInfo = all.get(0);
-        }
+    public ResponseEntity<?> updateContactInfo(@RequestBody ContactInfo contactInfoDto) {
+        return disabled();
+    }
 
-        contactInfo.setInstagramUrl(contactInfoDto.getInstagramUrl());
-        contactInfo.setLinkedinUrl(contactInfoDto.getLinkedinUrl());
-        contactInfo.setEmailAddress(contactInfoDto.getEmailAddress());
-        contactInfo.setWhatsappUrl(contactInfoDto.getWhatsappUrl());
-
-        ContactInfo saved = contactInfoRepository.save(contactInfo);
-        return ResponseEntity.ok(saved);
+    private ResponseEntity<?> disabled() {
+        return ResponseEntity.status(HttpStatus.GONE)
+                .body(Map.of("message", "Backend content data is disabled"));
     }
 }

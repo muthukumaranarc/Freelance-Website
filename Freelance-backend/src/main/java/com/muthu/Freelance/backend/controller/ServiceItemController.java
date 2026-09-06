@@ -27,54 +27,27 @@ public class ServiceItemController {
     }
 
     @GetMapping("/services")
-    public ResponseEntity<List<ServiceItem>> getAllServices() {
-        List<ServiceItem> services = serviceItemRepository.findAllByOrderByDisplayOrderAsc();
-        return ResponseEntity.ok(services);
+    public ResponseEntity<?> getAllServices() {
+        return disabled();
     }
 
     @PostMapping("/admin/services")
     public ResponseEntity<?> createService(@RequestBody ServiceItem serviceItem) {
-        if (serviceItem.getTitle() == null || serviceItem.getTitle().isBlank()) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Title is required"));
-        }
-        if (serviceItem.getCategory() == null || serviceItem.getCategory().isBlank()) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Category is required"));
-        }
-
-        if (serviceItem.getDisplayOrder() == null) {
-            serviceItem.setDisplayOrder((int) serviceItemRepository.count() + 1);
-        }
-
-        ServiceItem saved = serviceItemRepository.save(serviceItem);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+        return disabled();
     }
 
     @PutMapping("/admin/services/{id}")
     public ResponseEntity<?> updateService(@PathVariable String id, @RequestBody ServiceItem serviceItemDto) {
-        return serviceItemRepository.findById(id)
-                .map(existing -> {
-                    existing.setCategory(serviceItemDto.getCategory());
-                    existing.setTitle(serviceItemDto.getTitle());
-                    existing.setPrice(serviceItemDto.getPrice());
-                    existing.setSubtext(serviceItemDto.getSubtext());
-                    existing.setDesc(serviceItemDto.getDesc());
-                    existing.setButtonText(serviceItemDto.getButtonText());
-                    existing.setFeaturesTitle(serviceItemDto.getFeaturesTitle());
-                    existing.setFeatures(serviceItemDto.getFeatures());
-                    existing.setDisplayOrder(serviceItemDto.getDisplayOrder());
-
-                    ServiceItem saved = serviceItemRepository.save(existing);
-                    return ResponseEntity.ok(saved);
-                })
-                .orElse(ResponseEntity.notFound().build());
+        return disabled();
     }
 
     @DeleteMapping("/admin/services/{id}")
     public ResponseEntity<?> deleteService(@PathVariable String id) {
-        if (serviceItemRepository.existsById(id)) {
-            serviceItemRepository.deleteById(id);
-            return ResponseEntity.ok(Map.of("message", "Service deleted successfully"));
-        }
-        return ResponseEntity.notFound().build();
+        return disabled();
+    }
+
+    private ResponseEntity<?> disabled() {
+        return ResponseEntity.status(HttpStatus.GONE)
+                .body(Map.of("message", "Backend content data is disabled"));
     }
 }

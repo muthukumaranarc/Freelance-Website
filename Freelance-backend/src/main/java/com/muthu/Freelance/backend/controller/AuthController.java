@@ -28,24 +28,16 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequest loginRequest) {
-        String providedPassword = loginRequest.getPassword();
-
-        if (adminAuthService.authenticate(providedPassword)) {
-            String token = jwtUtil.generateToken("admin");
-            return ResponseEntity.ok(new AuthResponse(token, "Login successful"));
-        } else {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("error", "Invalid password"));
-        }
+        return disabled();
     }
 
     @PostMapping("/verify")
     public ResponseEntity<?> verifyToken(@RequestBody Map<String, String> body) {
-        String token = body.get("token");
-        if (token != null && jwtUtil.validateToken(token)) {
-            return ResponseEntity.ok(Map.of("valid", true));
-        }
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(Map.of("valid", false, "error", "Token is invalid or expired"));
+        return disabled();
+    }
+
+    private ResponseEntity<?> disabled() {
+        return ResponseEntity.status(HttpStatus.GONE)
+                .body(Map.of("message", "Admin feature is disabled"));
     }
 }
