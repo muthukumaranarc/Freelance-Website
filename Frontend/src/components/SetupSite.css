@@ -430,14 +430,51 @@
 }
 
 @media (max-width: 768px) {
+  .setup-site-container {
+    padding: 30px 5%;
+  }
+
   .setup-header {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 20px;
+    text-align: center;
+  }
+
+  .header-left {
+    justify-content: center;
+    width: 100%;
   }
   
   .form-row {
     flex-direction: column;
     gap: 0;
+  }
+
+  .checkout-form-card {
+    padding: 20px 15px;
+  }
+
+  .plan-summary-card {
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .progress-indicator {
+    padding: 8px 12px;
+    gap: 6px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .step-line {
+    width: 15px;
+    flex-shrink: 1;
+  }
+  .step-text {
+    font-size: 0.75rem;
+  }
+  .setup-title-area h1 {
+    font-size: 1.8rem;
   }
 }

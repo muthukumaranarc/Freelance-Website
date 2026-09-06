@@ -1,6 +1,6 @@
 import React from 'react';
 import './Footer.css';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
 
 const Footer = () => {
   return (
@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="footer-container">
         <div className="footer-left">
           <div className="footer-logo">
-            <img src={logo} alt="Logo" />
+            <img src={logo} alt="Logo" loading="lazy" decoding="async" />
             <div className="footer-logo-text">
               <h2>MUTHU</h2>
               <p>Freelancing</p>

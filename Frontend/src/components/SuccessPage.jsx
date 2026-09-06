@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
 import './SuccessPage.css';
+import './SetupSite.css';
 
 const SuccessPage = () => {
   const location = useLocation();

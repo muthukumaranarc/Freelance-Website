@@ -232,3 +232,25 @@
     gap: 40px;
   }
 }
+
+@media (max-width: 768px) {
+  .success-page-container {
+    padding: 30px 5%;
+  }
+  .order-summary-card {
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .action-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .btn-whatsapp, .btn-phone {
+    width: 100%;
+  }
+  .success-heading {
+    font-size: 1.8rem;
+  }
+}

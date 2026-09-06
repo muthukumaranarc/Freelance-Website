@@ -88,6 +88,10 @@ const ReviewsSection = () => {
     return stars;
   };
 
+  const handleAddReview = () => {
+    alert('🌟 This feature connects to my backend server, which is currently offline as it is under active development. Please check back in about a week — I will have it ready for you! 🙏');
+  };
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -197,7 +201,7 @@ const ReviewsSection = () => {
           <h2 className="reviews-main-title">What people say</h2>
           <p className="reviews-subtitle">A few thoughts from people who have experienced the value of working together.</p>
         </div>
-        <button className="add-review-btn" onClick={() => setIsModalOpen(true)}>Add Review</button>
+        <button className="add-review-btn" onClick={handleAddReview}>Add Review</button>
       </div>
 
       <div className="reviews-masonry">

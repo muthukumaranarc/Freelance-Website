@@ -1,15 +1,17 @@
-import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
-import { fetchProjects } from '../api/client';
+import { useEffect, useRef, useLayoutEffect } from 'react';
+import { allProjects } from '../data/projectsData';
 import './ProjectsSection.css';
 
 /* ─── Single project card ─── */
-const ProjectCard = ({ project, uid }) => (
+const ProjectCard = ({ project }) => (
   <div className="proj-card">
     <img
       src={project.image}
       alt={project.title}
       className="proj-card-img"
       draggable={false}
+      loading="lazy"
+      decoding="async"
     />
     <div className="proj-card-overlay">
       <h3 className="proj-card-title">{project.title}</h3>
@@ -177,7 +179,7 @@ const InfiniteRow = ({ rowProjects, direction }) => {
 
       /* ── Touch drag ── */
       onTouchStart={(e) => onDragStart(e.touches[0].clientX)}
-      onTouchMove={(e) => { e.preventDefault(); onDragMove(e.touches[0].clientX); }}
+      onTouchMove={(e) => onDragMove(e.touches[0].clientX)}
       onTouchEnd={onDragEnd}
     >
       <div className="proj-row" ref={trackRef}>
@@ -191,28 +193,6 @@ const InfiniteRow = ({ rowProjects, direction }) => {
 
 /* ─── Main Section ─── */
 const ProjectsSection = () => {
-  const [projects, setProjects] = useState([]);
-  const [loadingProj, setLoadingProj] = useState(true);
-  const [projError, setProjError] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchProjects()
-      .then((data) => {
-        if (!cancelled) {
-          setProjects(data);
-          setLoadingProj(false);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setProjError(true);
-          setLoadingProj(false);
-        }
-      });
-    return () => { cancelled = true; };
-  }, []);
-
   return (
     <section id="projects" className="projects-section">
       <div className="projects-section-header">
@@ -222,14 +202,8 @@ const ProjectsSection = () => {
         </p>
       </div>
 
-      {loadingProj ? (
-        <div style={{ padding: '40px 0', textAlign: 'center', color: '#888' }}>Loading projects...</div>
-      ) : projError ? (
-        <div style={{ padding: '40px 0', textAlign: 'center', color: '#888' }}>
-          Unable to load projects. Make sure the backend is running.
-        </div>
-      ) : projects.length > 0 ? (
-        <InfiniteRow rowProjects={projects} direction="rtl" />
+      {allProjects.length > 0 ? (
+        <InfiniteRow rowProjects={allProjects} direction="rtl" />
       ) : null}
     </section>
   );

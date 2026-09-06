@@ -1,6 +1,6 @@
 import './WhatIBuildSection.css';
-import port from '../assets/Portfolio.png';
-import land from '../assets/Landing.png';
+import port from '../assets/Portfolio.webp';
+import land from '../assets/Landing.webp';
 
 const WhatIBuildSection = () => {
   return (
@@ -22,7 +22,7 @@ const WhatIBuildSection = () => {
         <div className="wib-cards">
           {/* Card 1 — Portfolio Websites */}
           <div className="wib-card">
-            <img src={port} alt="Portfolio Website" />
+            <img src={port} alt="Portfolio Website" loading="lazy" decoding="async" />
             {/* <div className="wib-card-icon-wrapper">
               <svg className="wib-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
@@ -42,7 +42,7 @@ const WhatIBuildSection = () => {
 
           {/* Card 2 — Landing Pages */}
           <div className="wib-card">
-            <img src={land} alt="Landing Page" />
+            <img src={land} alt="Landing Page" loading="lazy" decoding="async" />
             {/* <div className="wib-card-icon-wrapper">
               <svg className="wib-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2L2 7l10 5 10-5-10-5z"/>

@@ -5,9 +5,9 @@
   right: 0;
   width: 100%;
   height: 70px;
-  background-color: #ffffff;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -130,7 +130,9 @@
   gap: 20px;
   padding: 0 15px;
   box-shadow: 0 4px 20px rgba(3, 67, 52, 0.12);
-  background-color: rgba(255, 255, 255, 0.293);
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
 }
 
 .nave-bar.shrunk .nav-links {
@@ -153,13 +155,67 @@
   padding: 8px 18px;
 }
 
-/* Responsive navbar */
+/* Responsive navbar — Mobile */
 @media (max-width: 768px) {
+  /* Rest state: show only logo + Let's Talk, hide nav links */
   .nav-links {
-    display: none; /* simple hidden for mobile, or we could add a toggle later if needed. For now keeping it clean and minimal */
+    display: none;
   }
   
   .nave-bar {
     padding: 0 20px;
+  }
+
+  /* Shrunk state: hide logo, nav links fill the full width */
+  .nave-bar.shrunk {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    height: 60px;
+    padding: 0 15px;
+    gap: 0;
+  }
+
+  .nave-bar.shrunk .logo {
+    display: none;
+  }
+
+  .nave-bar.shrunk .nav-links {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    gap: 1vw; 
+  }
+
+  .nave-bar.shrunk .nav-links a {
+    font-size: clamp(11px, 2.8vw, 14px);
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 0;
+  }
+
+  .nave-bar.shrunk .nav-cta {
+    display: none;
+  }
+}
+
+/* Very small screens — tighter padding */
+@media (max-width: 400px) {
+  .nave-bar.shrunk {
+    left: 6px;
+    right: 6px;
+    padding: 0 8px;
+  }
+
+  .nave-bar.shrunk .nav-links a {
+    padding: 4px 1px;
+    letter-spacing: 0.1px;
+    font-size: clamp(10px, 2.6vw, 12px);
+  }
+
+  .nave-bar.shrunk .nav-cta {
+    padding: 4px 7px;
+    margin-left: 4px;
   }
 }

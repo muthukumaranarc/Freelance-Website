@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { servicesData as fallbackServicesData } from '../data/servicesData';
-import { fetchServices } from '../api/client';
-import logo from '../assets/logo.png';
+import { servicesData } from '../data/servicesData';
+import logo from '../assets/logo.webp';
 import './SetupSite.css';
 
 const SetupSite = () => {
@@ -11,11 +10,10 @@ const SetupSite = () => {
   
   // Default to Business/Starter if no state is passed
   const initialCategory = location.state?.category || 'Business';
-  const initialPlanDetails = location.state?.plan || fallbackServicesData['Business'][0];
+  const initialPlanDetails = location.state?.plan || servicesData['Business'][0];
   
-  const [category, setCategory] = useState(initialCategory);
+  const [category] = useState(initialCategory);
   const [activePlanTitle, setActivePlanTitle] = useState(initialPlanDetails.title);
-  const [services, setServices] = useState(fallbackServicesData);
   
   // Form State
   const [formData, setFormData] = useState({
@@ -29,35 +27,13 @@ const SetupSite = () => {
   });
   const [errors, setErrors] = useState({});
 
-  // Scroll to top on page load and fetch services
+  // Scroll to top on page load
   useEffect(() => {
     window.scrollTo(0, 0);
-    fetchServices()
-      .then(data => {
-        if (data && data.length > 0) {
-          const grouped = { Business: [], Personal: [], Custom: [] };
-          data.forEach(s => {
-            if (grouped[s.category]) {
-              grouped[s.category].push({
-                id: s.id,
-                title: s.title,
-                price: s.price,
-                subtext: s.subtext,
-                desc: s.desc,
-                buttonText: s.buttonText,
-                featuresTitle: s.featuresTitle,
-                features: s.features || []
-              });
-            }
-          });
-          setServices(grouped);
-        }
-      })
-      .catch(err => console.error('Failed to fetch services in setup', err));
   }, []);
 
   // Find current plan data
-  const currentPlan = (services[category] || []).find(p => p.title === activePlanTitle) || (services[category] || fallbackServicesData[category])[0];
+  const currentPlan = (servicesData[category] || []).find(p => p.title === activePlanTitle) || servicesData[category][0];
 
   const handlePlanChange = (title) => {
     setActivePlanTitle(title);
@@ -162,7 +138,7 @@ const SetupSite = () => {
         {/* Left Column - Plan Details */}
         <div className="plan-summary-card">
           <div className="plan-toggle-pill">
-            {(services[category] || []).map((plan) => (
+            {(servicesData[category] || []).map((plan) => (
               <button 
                 key={plan.title}
                 className={`plan-toggle-btn ${activePlanTitle === plan.title ? 'active' : ''}`}

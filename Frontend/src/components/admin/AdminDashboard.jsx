@@ -211,10 +211,12 @@ const AdminDashboard = () => {
                     {projects.map((project) => (
                       <div key={project.id} className="admin-project-card" onClick={() => handleEdit(project)}>
                         <img
-                          src={project.image || '/logo.png'}
+                          src={project.image || '/logo.webp'}
+                          loading="lazy"
+                          decoding="async"
                           alt={project.title}
                           className="admin-project-thumb"
-                          onError={(e) => { e.target.src = '/logo.png'; }}
+                          onError={(e) => { e.target.src = '/logo.webp'; }}
                         />
                         <div className="admin-project-info">
                           <h4>{project.title}</h4>

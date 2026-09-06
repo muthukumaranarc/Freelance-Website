@@ -1,12 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import './ContactSection.css';
-import { fetchContact } from '../api/client';
 
-// Import social assets
-import instagram from '../assets/Instagram.png';
-import linkedin from '../assets/LinkedIn.png';
-import mail from '../assets/Mail.png';
-import whatsapp from '../assets/WhatsApp.png';
+import instagram from '../assets/Instagram.webp';
+import linkedin from '../assets/LinkedIn.webp';
+import mail from '../assets/Mail.webp';
+import whatsapp from '../assets/WhatsApp.webp';
+
+const contactData = {
+  instagramUrl: 'https://www.instagram.com/m.muthukumaran_55',
+  linkedinUrl: 'https://www.linkedin.com/in/muthukumaranarc00',
+  emailAddress: 'muthukumaran.freelance@gmail.com',
+  whatsappUrl: 'https://wa.me/8610760407'
+};
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -14,24 +19,8 @@ const ContactSection = () => {
     email: '',
     message: ''
   });
-  const [submitted, setSubmitted] = useState(false);
-  const [contactData, setContactData] = useState({
-    instagramUrl: 'https://www.instagram.com/m.muthukumaran_55',
-    linkedinUrl: 'https://www.linkedin.com/in/muthukumaranarc00',
-    emailAddress: 'muthukumaran.freelance@gmail.com',
-    whatsappUrl: 'https://wa.me/8610760407'
-  });
+  const [submitState, setSubmitState] = useState('idle');
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    fetchContact()
-      .then(data => {
-        if (data) {
-          setContactData(data);
-        }
-      })
-      .catch(err => console.error('Failed to load contact info', err));
-  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -59,12 +48,15 @@ const ContactSection = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Simulate submission
-    setSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
-    setTimeout(() => setSubmitted(false), 5000);
+    setSubmitState('sending');
+
+    // Simulate a short delay so the user sees the 'Sending...' state
+    await new Promise(resolve => setTimeout(resolve, 800));
+    
+    alert('🌟 This feature connects to my backend server, which is currently offline as it\'s under active development. Please check back in about a week — I\'ll have it ready for you! 🙏');
+    setSubmitState('idle');
   };
 
   const socials = [
@@ -88,7 +80,7 @@ const ContactSection = () => {
             {socials.map((social, index) => (
               <a key={index} href={social.url} target="_blank" rel="noopener noreferrer" className="social-card">
                 <div className="social-icon-wrapper">
-                  <img src={social.icon} alt={social.name} className="social-icon-img" />
+                  <img src={social.icon} alt={social.name} className="social-icon-img" loading="lazy" decoding="async" />
                 </div>
                 <span className="social-name">{social.name}</span>
               </a>
@@ -106,7 +98,6 @@ const ContactSection = () => {
             {copied ? 'Copied to clipboard!' : 'Click to copy: '}
             <span className="copy-mail-address">{contactData.emailAddress}</span>
           </div>
-
         </div>
 
         <div className="contact-right">
@@ -148,13 +139,18 @@ const ContactSection = () => {
               ></textarea>
             </div>
 
-            <button type="submit" className="submit-btn">
-              Send Message
+            <button type="submit" className="submit-btn" disabled={submitState === 'sending'}>
+              {submitState === 'sending' ? 'Sending...' : 'Send Message'}
             </button>
 
-            {submitted && (
+            {submitState === 'sent' && (
               <div className="success-toast">
-                ✓ Thank you! Your message has been sent successfully.
+                Message sent successfully.
+              </div>
+            )}
+            {submitState === 'error' && (
+              <div className="success-toast">
+                Message could not be sent. Please try again.
               </div>
             )}
           </form>

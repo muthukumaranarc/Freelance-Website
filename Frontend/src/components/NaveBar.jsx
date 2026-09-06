@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import './NaveBar.css'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.webp'
 
 const NaveBar = () => {
   const [scrolled, setScrolled] = useState(false)

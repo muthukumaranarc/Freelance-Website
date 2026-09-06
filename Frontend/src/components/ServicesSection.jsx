@@ -1,39 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { servicesData as fallbackServicesData } from '../data/servicesData';
-import { fetchServices } from '../api/client';
+import { servicesData } from '../data/servicesData';
 import './ServicesSection.css';
 
 const ServicesSection = () => {
   const [activeCategory, setActiveCategory] = useState('Business');
-  const [services, setServices] = useState(fallbackServicesData);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    fetchServices()
-      .then(data => {
-        if (data && data.length > 0) {
-          // Group flat services by category
-          const grouped = { Business: [], Personal: [], Custom: [] };
-          data.forEach(s => {
-            if (grouped[s.category]) {
-              grouped[s.category].push({
-                id: s.id,
-                title: s.title,
-                price: s.price,
-                subtext: s.subtext,
-                desc: s.desc,
-                buttonText: s.buttonText,
-                featuresTitle: s.featuresTitle,
-                features: s.features || []
-              });
-            }
-          });
-          setServices(grouped);
-        }
-      })
-      .catch(err => console.error('Failed to fetch services', err));
-  }, []);
 
   const handleProceed = (e, planDetails) => {
     e.preventDefault();
@@ -104,7 +76,7 @@ const ServicesSection = () => {
 
       <div className="services-cards-wrapper">
         <div className={`services-cards ${activeCategory === 'Custom' ? 'custom-layout' : ''}`}>
-          {services[activeCategory] && services[activeCategory].map((service, index) => (
+          {servicesData[activeCategory] && servicesData[activeCategory].map((service, index) => (
             <div key={index} className="service-card">
               <div className="card-header">
                 <h3 className="service-title-text">{service.title}</h3>

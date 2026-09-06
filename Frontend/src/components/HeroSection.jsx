@@ -1,9 +1,9 @@
 import './HeroSection.css'
-import muthu from "../assets/Muthu (Hero).png"
-import figma from "../assets/Figma.png"
-import mangoDB from "../assets/MangoDB.png"
-import reactJS from "../assets/React.png"
-import springBoot from "../assets/SpringBoot.png"
+import muthu from "../assets/Muthu (Hero).webp"
+import figma from "../assets/Figma.webp"
+import mangoDB from "../assets/MangoDB.webp"
+import reactJS from "../assets/React.webp"
+import springBoot from "../assets/SpringBoot.webp"
 
 const HeroSection = () => {
   return (
@@ -30,20 +30,20 @@ const HeroSection = () => {
         <div className='hero-right'>
           <div className='hero-image-container'>
             <div className='hero-back'/>
-            <img src={muthu} alt="Muthu" className="hero-img" />
+            <img src={muthu} alt="Muthu" className="hero-img" fetchPriority="high" decoding="sync" />
             
             {/* Tech Stack Floating Badges */}
             <div className="floating-badge badge-figma" title="Figma">
-              <img src={figma} alt="Figma" />
+              <img src={figma} alt="Figma" decoding="async" />
             </div>
             <div className="floating-badge badge-mongodb" title="MongoDB">
-              <img src={mangoDB} alt="MongoDB" />
+              <img src={mangoDB} alt="MongoDB" decoding="async" />
             </div>
             <div className="floating-badge badge-react" title="ReactJS">
-              <img src={reactJS} alt="React" />
+              <img src={reactJS} alt="React" decoding="async" />
             </div>
             <div className="floating-badge badge-springboot" title="SpringBoot">
-              <img src={springBoot} alt="SpringBoot" />
+              <img src={springBoot} alt="SpringBoot" decoding="async" />
             </div>
           </div>
         </div>

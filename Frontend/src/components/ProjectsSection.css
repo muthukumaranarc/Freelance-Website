@@ -174,10 +174,11 @@
     font-size: 2.2rem;
   }
 
-  .proj-card {
-    width: 340px;
-    height: 175px;
-  }
+    .proj-card {
+      width: 340px;
+      max-width: calc(100vw - 32px);
+      height: 175px;
+    }
 
   .proj-card-title {
     font-size: 1.1rem;
