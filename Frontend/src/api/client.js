@@ -1,24 +1,34 @@
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '');
-
-async function handleResponse(response) {
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const validationMessage = data.errors
-      ? Object.values(data.errors).join(', ')
-      : null;
-    const error = new Error(data.error || data.message || validationMessage || 'Request failed');
-    error.status = response.status;
-    error.data = data;
-    throw error;
+export function messageEndpoint(url, development) {
+  if (!url) return null
+  try {
+    const base = new URL(url)
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(base.hostname)
+    if (base.username || base.password || base.search || base.hash) return null
+    if (local && !development) return null
+    if (base.protocol !== 'https:' && !(development && local && base.protocol === 'http:')) return null
+    return base.href.replace(/\/$/, '') + '/api/messages'
+  } catch {
+    return null
   }
-  return data;
 }
 
-export async function sendMessage(messageData) {
-  const response = await fetch(`${API_BASE}/api/messages`, {
+export const endpoint = messageEndpoint(import.meta.env?.VITE_API_URL, import.meta.env?.DEV)
+
+export async function sendMessage(payload, signal, url = endpoint, request = fetch) {
+  if (!url) throw new Error('Enquiries by email only')
+  const response = await request(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(messageData),
-  });
-  return handleResponse(response);
+    credentials: 'omit',
+    redirect: 'error',
+    referrerPolicy: 'no-referrer',
+    signal,
+    body: JSON.stringify(payload),
+  })
+  if (response.status !== 201) throw new Error('Enquiry not confirmed')
+  const data = await response.json()
+  if (typeof data?.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(data.id)) {
+    throw new Error('No valid reference')
+  }
+  return data.id
 }

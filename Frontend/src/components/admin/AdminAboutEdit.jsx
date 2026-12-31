@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { fetchAbout, updateAbout } from '../../api/client';
 import './AdminAboutEdit.css';
 
@@ -25,8 +25,7 @@ const AdminAboutEdit = ({ onError }) => {
           });
         }
       })
-      .catch(err => {
-        console.error(err);
+      .catch(() => {
         onError('Failed to load About details.');
       })
       .finally(() => setLoading(false));

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchAdminProjects, deleteProject, clearToken, isAuthenticated } from '../../api/client';
 import AdminProjectEdit from './AdminProjectEdit';
@@ -34,36 +34,32 @@ const AdminDashboard = () => {
   const [notification, setNotification] = useState(null);
   const navigate = useNavigate();
 
+  const showNotification = (message, type = 'success') => {
+    setNotification({ message, type });
+    setTimeout(() => setNotification(null), 4000);
+  };
+
   useEffect(() => {
-    // Check authentication
     if (!isAuthenticated()) {
       navigate('/admin/login');
       return;
     }
-    loadProjects();
-  }, []); // eslint-disable-line
-
-  const loadProjects = async () => {
-    setLoading(true);
-    try {
-      const data = await fetchAdminProjects();
-      setProjects(data);
-    } catch (err) {
+    let cancelled = false;
+    fetchAdminProjects().then(data => {
+      if (!cancelled) setProjects(data);
+    }).catch(err => {
+      if (cancelled) return;
       if (err.status === 401) {
         clearToken();
         navigate('/admin/login');
       } else {
         showNotification('Failed to load projects. Is the backend running?', 'error');
       }
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const showNotification = (message, type = 'success') => {
-    setNotification({ message, type });
-    setTimeout(() => setNotification(null), 4000);
-  };
+    }).finally(() => {
+      if (!cancelled) setLoading(false);
+    });
+    return () => { cancelled = true; };
+  }, [navigate]);
 
   const handleLogout = () => {
     clearToken();

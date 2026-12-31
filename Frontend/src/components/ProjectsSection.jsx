@@ -1,212 +1,209 @@
-import { useEffect, useRef, useLayoutEffect } from 'react';
-import { allProjects } from '../data/projectsData';
-import './ProjectsSection.css';
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { allProjects } from '../data/projectsData'
+import { Arrow } from './NaveBar'
+import { useReveal } from '../hooks/useReveal'
+import './ProjectsSection.css'
 
-/* ─── Single project card ─── */
-const ProjectCard = ({ project }) => (
-  <div className="proj-card">
-    <img
-      src={project.image}
-      alt={project.title}
-      className="proj-card-img"
-      draggable={false}
-      loading="lazy"
-      decoding="async"
-    />
-    <div className="proj-card-overlay">
-      <h3 className="proj-card-title">{project.title}</h3>
-      <p className="proj-card-desc">{project.description}</p>
-      <div className="proj-card-btns">
-        <a
-          href={project.siteUrl}
-          className="proj-btn proj-btn-site"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <span>View Site</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-            <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-          </svg>
-        </a>
-        <a
-          href={project.codeUrl}
-          className="proj-btn proj-btn-code"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <span>View Code</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </div>
-);
+function getMetrics(row) {
+  if (!row || row.children.length < 2) return { step: 0, count: allProjects.length, maxIndex: Math.max(0, allProjects.length - 1) }
+  const step = row.children[1].offsetLeft - row.children[0].offsetLeft
+  if (!step) return { step: 0, count: allProjects.length, maxIndex: Math.max(0, allProjects.length - 1) }
+  const maxIndex = Math.max(0, Math.round((row.scrollWidth - row.clientWidth) / step))
+  return { step, count: maxIndex + 1, maxIndex }
+}
 
-/* ─────────────────────────────────────────────────────────────────
-   InfiniteRow
-   ─────────────────────────────────────────────────────────────────
-   direction: 'ltr'  → content moves LEFT→RIGHT  (translateX: -loop → 0)
-              'rtl'  → content moves RIGHT→LEFT  (translateX: 0 → -loop)
+export default function ProjectsSection() {
+  const [sectionRef, visible] = useReveal()
+  const gallery = useRef(null)
+  const dragStart = useRef(null)
+  const targetIndex = useRef(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [slideCount, setSlideCount] = useState(allProjects.length)
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
-   Track layout: [set × REPEATS]  (e.g. 4 repeats = ABCD ABCD ABCD ABCD)
-   loopWidth  = scrollWidth / REPEATS  (width of exactly one set)
+  const syncMetrics = useCallback(() => {
+    const row = gallery.current
+    if (!row) return
+    const { step, count } = getMetrics(row)
+    setSlideCount(count)
+    if (!step) return
+    const current = Math.min(count - 1, Math.max(0, Math.round(row.scrollLeft / step)))
+    if (targetIndex.current !== null && current === targetIndex.current) {
+      targetIndex.current = null
+    }
+    setActiveIndex(current)
+  }, [])
 
-   The position stays inside [ -loopWidth , 0 ].
-   Resetting at the boundary is invisible because every set looks identical.
-   ───────────────────────────────────────────────────────────────── */
-const REPEATS = 4;   // number of times the set is duplicated in the track
-const SPEED   = 0.9; // px per animation frame
+  const goTo = useCallback((index, wrap = false) => {
+    const row = gallery.current
+    if (!row) return
+    const { step, count } = getMetrics(row)
+    if (!step || count <= 1) return
+    const next = wrap
+      ? ((index % count) + count) % count
+      : Math.min(count - 1, Math.max(0, index))
+    targetIndex.current = next
+    setActiveIndex(next)
+    row.scrollTo({ left: next * step })
+  }, [])
 
-const InfiniteRow = ({ rowProjects, direction }) => {
-  const wrapperRef   = useRef(null);
-  const trackRef     = useRef(null);
-  const rafRef       = useRef(null);
-  const pos          = useRef(0);            // current translateX value
-  const loopW        = useRef(0);            // width of one set (calculated after layout)
-  const hoverPaused  = useRef(false);        // paused because mouse is hovering
-  const dragPaused   = useRef(false);        // paused because user is dragging
-  const drag         = useRef({ active: false, startX: 0, startPos: 0 });
-  const resumeTimer  = useRef(null);
-
-  /* Build the full repeated card list once */
-  const displayCards = Array.from({ length: REPEATS }, (_, i) =>
-    rowProjects.map((p) => ({ ...p, _uid: `${direction}-${p.id}-rep${i}` }))
-  ).flat();
-
-  /* ── Set initial position synchronously after layout so there's no flash ── */
-  useLayoutEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const lw = track.scrollWidth / REPEATS;
-    loopW.current = lw;
-    /* LTR starts at -loopW (will animate toward 0)
-       RTL starts at  0     (will animate toward -loopW) */
-    pos.current = direction === 'ltr' ? -lw : 0;
-    track.style.transform = `translateX(${pos.current}px)`;
-  }, []); // eslint-disable-line
-
-  /* ── Animation loop ── */
   useEffect(() => {
-    const tick = () => {
-      const track = trackRef.current;
-      if (track && !hoverPaused.current && !dragPaused.current) {
-        /* Re-read loopW every frame so it's always accurate */
-        const lw = track.scrollWidth / REPEATS;
-        loopW.current = lw;
-
-        if (direction === 'ltr') {
-          pos.current += SPEED;
-          if (pos.current >= 0) pos.current = -lw;       // reset: 0 → -lw (seamless)
-        } else {
-          pos.current -= SPEED;
-          if (pos.current <= -lw) pos.current = 0;        // reset: -lw → 0 (seamless)
-        }
-
-        track.style.transform = `translateX(${pos.current}px)`;
-      }
-      rafRef.current = requestAnimationFrame(tick);
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
+    const row = gallery.current
+    if (!row) return
+    let frame = null
+    const onScroll = () => {
+      if (frame === null) frame = window.requestAnimationFrame(() => { frame = null; syncMetrics() })
+    }
+    syncMetrics()
+    row.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', syncMetrics)
+    const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(syncMetrics) : null
+    resizeObserver?.observe(row)
     return () => {
-      cancelAnimationFrame(rafRef.current);
-      clearTimeout(resumeTimer.current);
-    };
-  }, [direction]);
+      if (frame !== null) window.cancelAnimationFrame(frame)
+      row.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', syncMetrics)
+      resizeObserver?.disconnect()
+    }
+  }, [syncMetrics])
 
-  /* ── Drag helpers ── */
-  const scheduleResume = () => {
-    clearTimeout(resumeTimer.current);
-    resumeTimer.current = setTimeout(() => {
-      dragPaused.current = false;
-    }, 1500);
-  };
+  useEffect(() => {
+    if (!playing || allProjects.length < 2) return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const stopForMotion = () => { if (motion.matches) setPlaying(false) }
+    motion.addEventListener('change', stopForMotion)
+    const row = gallery.current
+    const timer = window.setInterval(() => {
+      const bounds = row.getBoundingClientRect()
+      if (document.hidden || bounds.bottom < 0 || bounds.top > window.innerHeight) return
+      if (!row.matches(':hover, :focus-within')) {
+        const { step } = getMetrics(row)
+        const base = targetIndex.current ?? (step ? Math.round(row.scrollLeft / step) : 0)
+        goTo(base + 1, true)
+      }
+    }, 6000)
+    return () => {
+      motion.removeEventListener('change', stopForMotion)
+      window.clearInterval(timer)
+    }
+  }, [playing, goTo])
 
-  const onDragStart = (clientX) => {
-    clearTimeout(resumeTimer.current);
-    dragPaused.current = true;
-    drag.current = { active: true, startX: clientX, startPos: pos.current };
-    if (wrapperRef.current) wrapperRef.current.style.cursor = 'grabbing';
-  };
+  function browse(direction) {
+    setPlaying(false)
+    const row = gallery.current
+    const { step } = getMetrics(row)
+    const base = targetIndex.current ?? (step ? Math.round(row.scrollLeft / step) : activeIndex)
+    goTo(base + direction, true)
+  }
 
-  const onDragMove = (clientX) => {
-    if (!drag.current.active) return;
-    const track = trackRef.current;
-    if (!track) return;
-    const lw  = loopW.current;
-    const delta = clientX - drag.current.startX;
-    let next = drag.current.startPos + delta;
-    /* Clamp inside the seamless range */
-    next = Math.max(-lw, Math.min(0, next));
-    pos.current = next;
-    track.style.transform = `translateX(${next}px)`;
-  };
+  function jumpTo(index) {
+    setPlaying(false)
+    goTo(index, false)
+  }
 
-  const onDragEnd = () => {
-    if (!drag.current.active) return;
-    drag.current.active = false;
-    if (wrapperRef.current) wrapperRef.current.style.cursor = 'grab';
-    scheduleResume();
-  };
+  function onGalleryKeyDown(event) {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      browse(1)
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      browse(-1)
+    } else if (event.key === 'Home') {
+      event.preventDefault()
+      jumpTo(0)
+    } else if (event.key === 'End') {
+      event.preventDefault()
+      jumpTo(slideCount - 1)
+    }
+  }
+
+  function startDrag(event) {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a')) return
+    setPlaying(false)
+    event.currentTarget.setPointerCapture(event.pointerId)
+    dragStart.current = event.clientX
+  }
+
+  function finishDrag(event) {
+    if (dragStart.current === null) return
+    const distance = dragStart.current - event.clientX
+    dragStart.current = null
+    if (Math.abs(distance) > 30) browse(Math.sign(distance))
+  }
+
+  const displayIndex = Math.min(activeIndex, Math.max(0, slideCount - 1))
 
   return (
-    <div
-      ref={wrapperRef}
-      className="proj-row-wrapper"
-      style={{ cursor: 'grab' }}
-
-      /* ── Hover pause / resume ── */
-      onMouseEnter={() => { hoverPaused.current = true; }}
-      onMouseLeave={() => {
-        hoverPaused.current = false;
-        /* Also end any active drag if cursor leaves the row */
-        if (drag.current.active) {
-          drag.current.active = false;
-          if (wrapperRef.current) wrapperRef.current.style.cursor = 'grab';
-          scheduleResume();
-        }
-      }}
-
-      /* ── Mouse drag ── */
-      onMouseDown={(e) => { if (e.button === 0) onDragStart(e.clientX); }}
-      onMouseMove={(e) => onDragMove(e.clientX)}
-      onMouseUp={onDragEnd}
-
-      /* ── Touch drag ── */
-      onTouchStart={(e) => onDragStart(e.touches[0].clientX)}
-      onTouchMove={(e) => onDragMove(e.touches[0].clientX)}
-      onTouchEnd={onDragEnd}
+    <section
+      id="projects"
+      ref={sectionRef}
+      className={`reveal-section ${visible ? 'is-visible' : 'is-hidden'}`}
+      role="region"
+      aria-label="Selected work"
+      aria-roledescription="carousel"
     >
-      <div className="proj-row" ref={trackRef}>
-        {displayCards.map((project) => (
-          <ProjectCard key={project._uid} project={project} />
+      <div className="work-heading">
+        <div>
+          <h2 className="folio-title">Selected work</h2>
+        </div>
+        {allProjects.length > 1 && <div className="work-controls">
+          <span className="work-count" aria-live={playing ? 'off' : 'polite'}>
+            {String(displayIndex + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')}
+          </span>
+          <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} aria-pressed={!playing}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d={playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M6 3v18l14-9z'}/>
+            </svg>
+          </button>
+          <button type="button" onClick={() => browse(-1)} aria-label="Previous project"><Arrow down /></button>
+          <button type="button" onClick={() => browse(1)} aria-label="Next project"><Arrow down /></button>
+        </div>}
+      </div>
+      {!allProjects.length && <p>No previews available. <a href="#contact">Ask about a project</a></p>}
+      <div
+        ref={gallery}
+        className="work-gallery"
+        tabIndex={0}
+        aria-label="Project slides — use left and right arrow keys to browse"
+        onKeyDown={onGalleryKeyDown}
+        onFocus={() => setPlaying(false)}
+        onPointerDown={startDrag}
+        onPointerUp={finishDrag}
+        onPointerCancel={() => { dragStart.current = null }}
+        onTouchStart={() => setPlaying(false)}
+      >
+        {allProjects.map((project, index) => (
+          <article key={project.id} aria-roledescription="slide" aria-label={`${index + 1} of ${allProjects.length}: ${project.title}`}>
+            <div className="work-media">
+              <img src={project.image} alt={project.title + ' website preview'}
+                onError={event => { event.currentTarget.hidden = true }} loading="lazy" draggable="false" />
+            </div>
+            <div className="work-summary">
+              <span className="work-kind">{project.type}</span>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <div>
+                {project.siteUrl && <a className="folio-button" href={project.siteUrl} aria-label={'View site for ' + project.title} target="_blank" rel="noreferrer">View site <Arrow /></a>}
+                <a className="work-code-link" aria-label={'View code for ' + project.title} href={project.codeUrl} target="_blank" rel="noreferrer">View code</a>
+              </div>
+            </div>
+          </article>
         ))}
       </div>
-    </div>
-  );
-};
-
-/* ─── Main Section ─── */
-const ProjectsSection = () => {
-  return (
-    <section id="projects" className="projects-section">
-      <div className="projects-section-header">
-        <h2 className="projects-section-title">My Works</h2>
-        <p className="projects-section-subtitle">
-          Explore a selection of my latest projects, showcasing modern design, clean code, and real-world functionality.
-        </p>
-      </div>
-
-      {allProjects.length > 0 ? (
-        <InfiniteRow rowProjects={allProjects} direction="rtl" />
-      ) : null}
+      {slideCount > 1 && (
+        <div className="work-dots" role="group" aria-label="Choose a slide position">
+          {Array.from({ length: slideCount }, (_, index) => (
+            <button
+              key={index}
+              type="button"
+              className={index === displayIndex ? 'work-dot active' : 'work-dot'}
+              aria-label={`Go to slide ${index + 1} of ${slideCount}`}
+              aria-current={index === displayIndex ? 'true' : undefined}
+              onClick={() => jumpTo(index)}
+            />
+          ))}
+        </div>
+      )}
     </section>
-  );
-};
-
-export default ProjectsSection;
+  )
+}

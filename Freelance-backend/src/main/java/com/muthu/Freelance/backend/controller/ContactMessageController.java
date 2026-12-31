@@ -18,10 +18,20 @@ import java.nio.file.StandardOpenOption;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
+import tools.jackson.databind.json.JsonMapper;
 
 @RestController
 @RequestMapping("/api")
 public class ContactMessageController {
+
+    private final Path inbox;
+    private final JsonMapper mapper = JsonMapper.builder().build();
+
+    public ContactMessageController(@Value("${app.inbox-path:contact-messages.jsonl}") String path) {
+        this.inbox = Path.of(path);
+    }
 
     @PostMapping("/messages")
     public ResponseEntity<?> createMessage(@Valid @RequestBody ContactMessage message, BindingResult bindingResult) {
@@ -31,48 +41,29 @@ public class ContactMessageController {
             return ResponseEntity.badRequest().body(Map.of("errors", errors));
         }
 
-        message.setId(null);
         message.setName(clean(message.getName()));
-        
+
         message.setEmail(clean(message.getEmail()));
         message.setMessage(clean(message.getMessage()));
         message.setCreatedAt(Instant.now());
 
-        String savedId = String.valueOf(System.currentTimeMillis());
+        String savedId = UUID.randomUUID().toString();
         appendMessage(savedId, message);
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
                 "id", savedId,
-                "message", "Message sent successfully"
+                "message", "Message saved"
         ));
     }
 
-    private void appendMessage(String id, ContactMessage message) {
-        String line = String.format(
-                "{\"id\":\"%s\",\"createdAt\":\"%s\",\"name\":\"%s\",\"email\":\"%s\",\"message\":\"%s\"}%n",
-                escape(id),
-                escape(String.valueOf(message.getCreatedAt())),
-                escape(message.getName()),
-                escape(message.getEmail()),
-                escape(message.getMessage())
-        );
-
+    private synchronized void appendMessage(String id, ContactMessage message) {
+        message.setId(id);
+        String line = mapper.writeValueAsString(message) + System.lineSeparator();
         try {
-            Files.writeString(
-                    Path.of("contact-messages.jsonl"),
-                    line,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
-            );
-        } catch (IOException ioException) {
-            throw new IllegalStateException("Unable to save contact message", ioException);
+            Files.writeString(inbox, line, StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (IOException exception) {
+            throw new IllegalStateException("Unable to save contact message", exception);
         }
-    }
-
-    private String escape(String value) {
-        return value == null
-                ? ""
-                : value.replace("\\", "\\\\").replace("\"", "\\\"").replace("\r", "\\r").replace("\n", "\\n");
     }
 
     private String clean(String value) {

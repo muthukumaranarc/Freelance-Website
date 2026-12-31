@@ -123,10 +123,10 @@ export const servicesData = {
       buttonText: 'Proceed',
       featuresTitle: 'Choose this plan if:',
       features: [
-        'Need features beyond the listed packages',
-        'more custom functionality or integrations',
-        'Want a completely personalized features',
-        'Before choosing this plan explore Build-in landing page plans'
+        'You need features beyond the listed packages',
+        'You want custom functionality or integrations',
+        'You need a design tailored to your requirements',
+        'You have explored the Business plans'
       ]
     },
     {
@@ -135,12 +135,12 @@ export const servicesData = {
       subtext: '',
       desc: 'Premium custom portfolio with advanced design, animations, and branding.',
       buttonText: 'Proceed',
-      featuresTitle: 'Included in This Plan:',
+      featuresTitle: 'Choose this plan if:',
       features: [
-        'Need features beyond the listed packages',
-        'more custom functionality or integrations',
-        'Want a completely personalized features',
-        'Before choosing this plan explore Build-in portfolio plans'
+        'You need features beyond the listed packages',
+        'You want custom functionality or integrations',
+        'You need a design tailored to your requirements',
+        'You have explored the Personal plans'
       ]
     }
   ]

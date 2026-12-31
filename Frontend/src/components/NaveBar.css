@@ -1,221 +1,134 @@
-.nave-bar {
+.studio-nav, #what-i-build, #projects, #about, #contact, .footer {
+  color: var(--ink);
+  background: var(--paper);
+}
+.studio-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   position: fixed;
-  top: 0;
+  inset: 0 0 auto;
+  z-index: 100;
+  font-size: clamp(12px, .93vw, 15px);
+  padding: clamp(18px, 1.8vw, 32px) var(--gutter) 10px;
+  transition: padding .22s, background-color .22s, box-shadow .22s;
+}
+.studio-nav.scrolled {
+  padding-block: 10px;
+  background: rgb(250 247 244 / 92%);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 1px 12px #11171e0d;
+}
+.nav-progress {
+  position: absolute;
   left: 0;
   right: 0;
-  width: 100%;
-  height: 70px;
-  background-color: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 5%;
-  z-index: 1000;
-  border-bottom: 1px solid rgba(3, 67, 52, 0.08);
-  border-radius: 0px;
-  box-shadow: 0 0px 0px rgba(3, 67, 52, 0);
-  gap: 0;
-  will-change: top, left, right, width, border-radius, box-shadow, padding, background-color;
-  transition:
-    top 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    left 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    right 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    border-radius 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    padding 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    gap 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    border-bottom-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  background-color: var(--primary-color);
-  color: var(--text-light);
-  padding: 8px 18px;
-  border-radius: 14px;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-/* .logo:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(3, 67, 52, 0.15);
-} */
-
-.logo img {
-  height: 32px;
-  width: auto;
-}
-
-.logo-text h1 {
-  font-size: 16px;
-  font-weight: 800;
-  margin-left: 8px;
-  line-height: 1.1;
-  letter-spacing: 0.5px;
-}
-
-.logo-text p {
-  font-size: 10px;
-  margin-left: 8px;
-  opacity: 0.8;
-  letter-spacing: 0.5px;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  transition: gap 0.3s ease-in-out;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--primary-color);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  position: relative;
-  padding: 6px 0;
-}
-
-.nav-links a::after {
-  content: '';
-  position: absolute;
   bottom: 0;
-  left: 0;
-  width: 0;
   height: 2px;
-  background-color: var(--accent-color);
-  transition: var(--transition);
+  background: linear-gradient(90deg, #133025, var(--accent-color));
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out-expo);
+}
+.studio-nav.scrolled .nav-progress {
+  opacity: 1;
+}
+main > section:where(:not(#hero)) { scroll-margin-top: 65px; }
+.studio-links, .studio-mark {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+}
+.studio-links a { letter-spacing: -.02em; }
+.studio-links a:hover, .studio-links a[aria-current] { color: var(--link); }
+.studio-mark {
+  gap: .42em;
+  font-weight: 800;
+  font-size: clamp(18px, 1.55vw, 28px);
+  letter-spacing: .04em;
+}
+.studio-mark img { width: 1.6em; height: auto; }
+.folio-button {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: .8em;
+  padding: 1em 1.5em;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.studio-talk { justify-self: end; font-size: inherit; padding: .94em 1.55em; }
+.folio-button:hover, .studio-talk[aria-current] { background: var(--link); }
+.folio-button svg { width: 1.2em; height: 1.2em; transition: transform var(--transition-fast); }
+.folio-button:hover svg { transform: translate(2px, -2px); }
+.folio-label {
+  display: inline-block;
+  font-size: clamp(13px, 1vw, 16px);
+  line-height: 1.25;
+  font-weight: 500;
+  padding: .45em 1.1em;
+  background: white;
+  color: var(--link);
+  border-radius: 99px;
+  margin-bottom: 1.15em;
+}
+.folio-title {
+  font-size: clamp(36px, 4.1vw, 75px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+@media (max-width: 800px) {
+  .studio-nav { grid-template-columns: 1fr auto; row-gap: 6px; padding-block: 12px 4px; }
+  main > section:where(:not(#hero)) { scroll-margin-top: 100px; }
+  .studio-links { grid-row: 2; grid-column: 1/-1; justify-self: center; width: 100%; max-width: 440px; justify-content: space-between; gap: 4px; }
+  .studio-talk { padding: .8em 1.3em; }
+  .studio-nav.scrolled { padding-block: 8px 3px; }
 }
 
-.nav-links a:hover {
-  color: var(--accent-color);
+/* Keep the logo centered while the fixed header changes color. */
+.studio-nav:not(.scrolled) {
+  background: transparent;
 }
-
-.nav-links a:hover::after {
-  width: 100%;
+.studio-nav .studio-links {
+  gap: 0;
+  padding: 3px;
+  background: #ffffff40;
+  border-radius: 50px;
 }
-
-.nav-cta {
-  background-color: var(--primary-color);
-  color: var(--text-light);
-  padding: 10px 22px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 14px;
-  transition: var(--transition);
+.studio-nav .studio-links a {
+  border-radius: 40px;
+  padding: .54em min(.9em, 1.45vw);
 }
-
-.nav-cta:hover {
-  /* background-color: var(--accent-color);
-  color: var(--text-light); */
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(3, 67, 52, 0.15);
+.studio-nav.scrolled .studio-links { background: #ede5df; }
+.studio-nav .studio-links a:is([aria-current], :hover) {
+  background: #fffdf9;
+  font-weight: 400;
 }
-
-.nave-bar.shrunk {
-  top: 8px;
-  left: calc(50% - 325px);
-  right: 12px;
-  width: calc(650px);
-  border-radius: 16px;
-  border-bottom-color: transparent;
-  gap: 20px;
-  padding: 0 15px;
-  box-shadow: 0 4px 20px rgba(3, 67, 52, 0.12);
-  background-color: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-}
-
-.nave-bar.shrunk .nav-links {
-  gap: 15px;
-}
-
-
-.nave-bar.shrunk .nav-links a{
-  gap: 15px;
-  font-size: 12px;
-}
-
-.nave-bar.shrunk .logo {
-  padding: 6px 14px;
-  border-radius: 12px;
-}
-
-.nave-bar.shrunk .nav-cta {
-  font-size: 12px;
-  padding: 8px 18px;
-}
-
-/* Responsive navbar — Mobile */
-@media (max-width: 768px) {
-  /* Rest state: show only logo + Let's Talk, hide nav links */
-  .nav-links {
-    display: none;
+@media (min-width: 801px) {
+  .studio-nav {
+    padding-inline: 4%;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   }
-  
-  .nave-bar {
-    padding: 0 20px;
-  }
-
-  /* Shrunk state: hide logo, nav links fill the full width */
-  .nave-bar.shrunk {
-    left: 12px;
-    right: 12px;
-    width: auto;
-    height: 60px;
-    padding: 0 15px;
-    gap: 0;
-  }
-
-  .nave-bar.shrunk .logo {
-    display: none;
-  }
-
-  .nave-bar.shrunk .nav-links {
-    display: flex;
-    flex: 1;
-    justify-content: space-between;
-    gap: 1vw; 
-  }
-
-  .nave-bar.shrunk .nav-links a {
-    font-size: clamp(11px, 2.8vw, 14px);
-    display: flex;
-    align-items: center;
-    text-align: center;
-    margin: 0;
-  }
-
-  .nave-bar.shrunk .nav-cta {
-    display: none;
+  .studio-nav .studio-links { grid-column: 1; grid-row: 1; }
+  .studio-nav .studio-mark {
+    grid-column: 2;
+    font: 900 clamp(21px, 1.85vw, 36px) Arial, sans-serif;
+    letter-spacing: .14em;
   }
 }
-
-/* Very small screens — tighter padding */
-@media (max-width: 400px) {
-  .nave-bar.shrunk {
-    left: 6px;
-    right: 6px;
-    padding: 0 8px;
-  }
-
-  .nave-bar.shrunk .nav-links a {
-    padding: 4px 1px;
-    letter-spacing: 0.1px;
-    font-size: clamp(10px, 2.6vw, 12px);
-  }
-
-  .nave-bar.shrunk .nav-cta {
-    padding: 4px 7px;
-    margin-left: 4px;
-  }
+@media (min-width: 801px) and (max-width: 980px) {
+  .studio-nav .studio-links a { padding-inline: .6em; }
+}
+@media (max-width: 360px) {
+  .studio-nav { padding-inline: 3%; }
+  .studio-nav .studio-links a { padding-inline: .34em; }
 }

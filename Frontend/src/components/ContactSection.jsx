@@ -1,163 +1,48 @@
-import { useState } from 'react';
-import './ContactSection.css';
+import { useState } from 'react'
+import { Arrow } from './NaveBar'
+import { emailAddress as email } from '../data/enquiry'
+import { useReveal } from '../hooks/useReveal'
+import EnquiryForm from './EnquiryForm'
+import './ContactSection.css'
 
-import instagram from '../assets/Instagram.webp';
-import linkedin from '../assets/LinkedIn.webp';
-import mail from '../assets/Mail.webp';
-import whatsapp from '../assets/WhatsApp.webp';
+const socials = [
+  ['Instagram', 'https://www.instagram.com/m.muthukumaran_55'],
+  ['LinkedIn', 'https://www.linkedin.com/in/muthukumaranarc00'],
+  ['Email', 'mailto:' + email],
+  ['WhatsApp', 'https://wa.me/918610760407'],
+]
 
-const contactData = {
-  instagramUrl: 'https://www.instagram.com/m.muthukumaran_55',
-  linkedinUrl: 'https://www.linkedin.com/in/muthukumaranarc00',
-  emailAddress: 'muthukumaran.freelance@gmail.com',
-  whatsappUrl: 'https://wa.me/8610760407'
-};
+export default function ContactSection({ brief, setBrief }) {
+  const [ref, visible] = useReveal()
+  const [copyLabel, setCopyLabel] = useState('Copy email')
 
-const ContactSection = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
-  const [submitState, setSubmitState] = useState('idle');
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = async () => {
+  async function copyEmail() {
     try {
-      if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(contactData.emailAddress);
-      } else {
-        const textarea = document.createElement('textarea');
-        textarea.value = contactData.emailAddress;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-      }
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
-    } catch (err) {
-      console.error('Failed to copy email', err);
+      await navigator.clipboard.writeText(email)
+      setCopyLabel('Copied')
+    } catch {
+      setCopyLabel('Select the address to copy')
     }
-  };
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSubmitState('sending');
-
-    // Simulate a short delay so the user sees the 'Sending...' state
-    await new Promise(resolve => setTimeout(resolve, 800));
-    
-    alert('🌟 This feature connects to my backend server, which is currently offline as it\'s under active development. Please check back in about a week — I\'ll have it ready for you! 🙏');
-    setSubmitState('idle');
-  };
-
-  const socials = [
-    { name: 'Instagram', icon: instagram, url: contactData.instagramUrl },
-    { name: 'LinkedIn', icon: linkedin, url: contactData.linkedinUrl },
-    { name: 'Email', icon: mail, url: `mailto:${contactData.emailAddress}` },
-    { name: 'WhatsApp', icon: whatsapp, url: contactData.whatsappUrl }
-  ];
+    setTimeout(() => setCopyLabel('Copy email'), 3000)
+  }
 
   return (
-    <section id="contact" className="contact-section">
-      <div className="contact-container">
-        <div className="contact-left">
-          <span className="contact-badge">Contact</span>
-          <h2 className="contact-title">Let's Connect</h2>
-          <p className="contact-desc">
-            Have a project in mind, or just want to chat? Fill out the form or reach out directly via social networks.
-          </p>
-
-          <div className="social-links-grid">
-            {socials.map((social, index) => (
-              <a key={index} href={social.url} target="_blank" rel="noopener noreferrer" className="social-card">
-                <div className="social-icon-wrapper">
-                  <img src={social.icon} alt={social.name} className="social-icon-img" loading="lazy" decoding="async" />
-                </div>
-                <span className="social-name">{social.name}</span>
-              </a>
-            ))}
-          </div>
-
-          <div
-            className="copy-mail-note"
-            onClick={handleCopyEmail}
-            title="Click to copy"
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleCopyEmail(); }}
-          >
-            {copied ? 'Copied to clipboard!' : 'Click to copy: '}
-            <span className="copy-mail-address">{contactData.emailAddress}</span>
-          </div>
+    <section id="contact" ref={ref} className={`reveal-section ${visible ? 'is-visible' : 'is-hidden'}`}>
+      <div className="contact-intro">
+        <h2 className="folio-title">Let’s talk about<br /><span>your project.</span></h2>
+        <p>What do you want your website to do? Tell me about your audience, your goals and when you’d like to launch.</p>
+        <p className="contact-remote">Based in India (IST, UTC+5:30) — working remotely with clients worldwide. Feel free to mention your preferred currency and budget.</p>
+        <div className="contact-address">
+          <a href={'mailto:' + email}>{email}</a>
+          <button type="button" onClick={copyEmail} aria-live="polite">{copyLabel}</button>
         </div>
-
-        <div className="contact-right">
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label htmlFor="name">Full Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="Enter your name"
-              />
-            </div>
-            <div className="form-group">
-              <label htmlFor="email">Email Address</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="Enter your email"
-              />
-            </div>
-            <div className="form-group">
-              <label htmlFor="message">Project Description / Message</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                required
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Describe your project details..."
-              ></textarea>
-            </div>
-
-            <button type="submit" className="submit-btn" disabled={submitState === 'sending'}>
-              {submitState === 'sending' ? 'Sending...' : 'Send Message'}
-            </button>
-
-            {submitState === 'sent' && (
-              <div className="success-toast">
-                Message sent successfully.
-              </div>
-            )}
-            {submitState === 'error' && (
-              <div className="success-toast">
-                Message could not be sent. Please try again.
-              </div>
-            )}
-          </form>
+        <div className="contact-networks">
+          {socials.map(([name, url]) => (
+            <a key={name} href={url} target="_blank" rel="noreferrer">{name} <Arrow /></a>
+          ))}
         </div>
       </div>
+      <EnquiryForm brief={brief} setBrief={setBrief} />
     </section>
-  );
-};
-
-export default ContactSection;
+  )
+}

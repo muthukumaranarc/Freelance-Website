@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useEffectEvent } from 'react';
 import { fetchServices, createService, updateService, deleteService } from '../../api/client';
 import './AdminServicesEdit.css';
 
@@ -24,22 +24,19 @@ const AdminServicesEdit = ({ onError }) => {
   });
   const [newFeatureText, setNewFeatureText] = useState('');
 
-  useEffect(() => {
-    loadServicesList();
-  }, []);
+  const reportLoadError = useEffectEvent(() => onError('Failed to load service plans.'));
 
-  const loadServicesList = async () => {
-    setLoading(true);
-    try {
-      const data = await fetchServices();
-      setServices(data || []);
-    } catch (err) {
-      console.error(err);
-      onError('Failed to load service plans.');
-    } finally {
-      setLoading(false);
-    }
-  };
+  useEffect(() => {
+    let cancelled = false;
+    fetchServices().then(data => {
+      if (!cancelled) setServices(data || []);
+    }).catch(() => {
+      if (!cancelled) reportLoadError();
+    }).finally(() => {
+      if (!cancelled) setLoading(false);
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   const showSuccess = (msg) => {
     setStatusMessage({ text: msg, type: 'success' });

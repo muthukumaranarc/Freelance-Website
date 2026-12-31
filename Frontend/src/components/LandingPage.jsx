@@ -1,4 +1,3 @@
-import React from 'react';
 import NaveBar from './NaveBar.jsx';
 import HeroSection from './HeroSection.jsx';
 import WhatIBuildSection from './WhatIBuildSection.jsx';
@@ -9,17 +8,20 @@ import ReviewsSection from './ReviewsSection.jsx';
 import ContactSection from './ContactSection.jsx';
 import Footer from './Footer.jsx';
 
-function LandingPage() {
+function LandingPage({ brief, setBrief }) {
   return (
     <div className="app-container">
+      <a className="skip-link" href="#hero">Skip to content</a>
       <NaveBar />
-      <HeroSection />
-      <WhatIBuildSection />
-      <ProjectsSection />
-      <AboutSection />
-      <ServicesSection />
-      <ReviewsSection />
-      <ContactSection />
+      <main>
+        <HeroSection />
+        <WhatIBuildSection />
+        <ProjectsSection />
+        <AboutSection />
+        <ServicesSection />
+        <ReviewsSection />
+        <ContactSection brief={brief} setBrief={setBrief} />
+      </main>
       <Footer />
     </div>
   );

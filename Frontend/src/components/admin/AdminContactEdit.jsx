@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { fetchContact, updateContact } from '../../api/client';
 import './AdminContactEdit.css';
 
@@ -25,8 +25,7 @@ const AdminContactEdit = ({ onError }) => {
           });
         }
       })
-      .catch(err => {
-        console.error(err);
+      .catch(() => {
         onError('Failed to load Contact details.');
       })
       .finally(() => setLoading(false));

@@ -1,83 +1,65 @@
-import './WhatIBuildSection.css';
-import port from '../assets/Portfolio.webp';
-import land from '../assets/Landing.webp';
+import { Link } from 'react-router-dom'
+import { Arrow } from './NaveBar'
+import { useReveal } from '../hooks/useReveal'
+import landing1 from '../assets/build-landing-1.webp'
+import landing2 from '../assets/build-landing-2.webp'
+import landing3 from '../assets/build-landing-3.webp'
+import portfolio1 from '../assets/build-portfolio-1.webp'
+import portfolio2 from '../assets/build-portfolio-2.webp'
+import portfolio3 from '../assets/build-portfolio-3.webp'
+import './WhatIBuildSection.css'
 
-const WhatIBuildSection = () => {
+const landingFrames = [landing1, landing2, landing3]
+const portfolioFrames = [portfolio1, portfolio2, portfolio3]
+
+function CardFrames({ frames }) {
   return (
-    <section id="what-i-build" className="what-i-build-section fade-in">
-      <div className="wib-container">
-        {/* Header */}
-        <div className="wib-header">
-          <span className="wib-badge">What I Build</span>
-          <h2 className="wib-title">I Specialized in</h2>
-          <p className="wib-subtitle">Landing pages &amp; Portfolio websites</p>
-          <p className="wib-desc">
-            I craft high-performance, visually stunning websites tailored to your brand.
-            From conversion-focused landing pages to polished portfolio sites —
-            every project is built with precision, speed, and modern design principles.
-          </p>
-        </div>
+    <div className="build-frames" aria-hidden="true">
+      {frames.map((src) => (
+        <img key={src} src={src} alt="" decoding="async" />
+      ))}
+    </div>
+  )
+}
 
-        {/* Cards */}
-        <div className="wib-cards">
-          {/* Card 1 — Portfolio Websites */}
-          <div className="wib-card">
-            <img src={port} alt="Portfolio Website" loading="lazy" decoding="async" />
-            {/* <div className="wib-card-icon-wrapper">
-              <svg className="wib-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                <line x1="8" y1="21" x2="16" y2="21"/>
-                <line x1="12" y1="17" x2="12" y2="21"/>
-                <path d="M7 10h.01"/>
-                <path d="M12 10h.01"/>
-                <path d="M17 10h.01"/>
-              </svg>
-            </div>
-            <h3 className="wib-card-title">Portfolio Websites</h3>
-            <p className="wib-card-desc">
-              Showcase your work with a stunning, responsive portfolio that 
-              highlights your skills, projects, and personal brand.
-            </p> */}
+export default function WhatIBuildSection() {
+  const [ref, visible] = useReveal()
+
+  return (
+    <section id="what-i-build" ref={ref} className={`reveal-section ${visible ? 'is-visible' : 'is-hidden'}`}>
+      <div className="build-panel">
+        <span className="build-down" aria-hidden="true" />
+        <div className="build-heading">
+          <div>
+            <span className="folio-label">What I build</span>
+            <h2 className="folio-title">Websites for businesses<br />and independent creators.</h2>
           </div>
-
-          {/* Card 2 — Landing Pages */}
-          <div className="wib-card">
-            <img src={land} alt="Landing Page" loading="lazy" decoding="async" />
-            {/* <div className="wib-card-icon-wrapper">
-              <svg className="wib-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                <path d="M2 17l10 5 10-5"/>
-                <path d="M2 12l10 5 10-5"/>
-              </svg>
-            </div>
-            <h3 className="wib-card-title">Landing Pages</h3>
-            <p className="wib-card-desc">
-              High-converting landing pages designed to capture leads, 
-              promote your services, and drive business growth.
-            </p> */}
-          </div>
+          <p>Pick a starting point below, or tell me about a custom build with accounts, forms or API integrations.</p>
         </div>
-
-        {/* Buttons */}
-        <div className="wib-buttons">
-          <a href="#services" className="wib-btn wib-btn-primary">
-            MY SERVICES
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/>
-              <polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
-          <a href="#contact" className="wib-btn wib-btn-secondary">
-            PROJECT REVIEW
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
-          </a>
+        <div className="build-options">
+          <Link className="build-sample landing-sample" to="/?category=Business#services">
+            <CardFrames frames={landingFrames} />
+            <span className="build-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h1m2 0h1"/></svg>
+            </span>
+            <h3>Landing pages</h3>
+            <span className="build-arrow"><Arrow /></span>
+          </Link>
+          <div className="build-cta">
+            <h3>Have a project<br />in mind?</h3>
+            <a className="folio-button" href="#services">See plans <Arrow /></a>
+            <a className="build-contact" href="#contact">Discuss a project</a>
+          </div>
+          <Link className="build-sample portfolio-sample" to="/?category=Personal#services">
+            <CardFrames frames={portfolioFrames} />
+            <span className="build-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4m8-8 5 4-5 4M14 4l-4 16"/></svg>
+            </span>
+            <h3>Portfolio websites</h3>
+            <span className="build-arrow"><Arrow /></span>
+          </Link>
         </div>
       </div>
     </section>
-  );
-};
-
-export default WhatIBuildSection;
+  )
+}

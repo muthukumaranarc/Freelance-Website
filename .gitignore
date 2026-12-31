@@ -1,0 +1,3 @@
+# Runtime files must remain private when starting Spring from the repository root.
+contact-messages.jsonl
+*.log

@@ -1,47 +1,39 @@
-import './AboutSection.css';
-import muthuAbout from '../assets/Muthu (About).webp';
+import './AboutSection.css'
+import { Arrow } from './NaveBar'
+import { useReveal } from '../hooks/useReveal'
+import portrait from '../assets/muthu-about-studio.webp'
 
-const aboutData = {
-  label: 'ABOUT',
-  title: 'Beyond the Code',
-  paragraphs: [
-    "I'm Muthukumaran, a passionate Full-Stack Developer focused on building impactful digital experiences with Spring Boot, React, and modern technologies.",
-    "My journey started with curiosity and grew into a mission to create solutions that solve real-world problems. From designing intuitive interfaces to building scalable backend systems, I enjoy turning ideas into functional products.",
-    "Beyond development, I'm deeply interested in AI, product building, freelancing, and continuous self-growth. I believe technology is not just about writing code - it's about creating meaningful experiences that make life better."
-  ],
-  portfolioLink: 'https://muthukumaran-portfolio.web.app'
-};
+const highlights = [
+  ['Stack', 'Figma · React · Spring Boot'],
+  ['Based in', 'Tamil Nadu, India (IST)'],
+  ['Working model', 'Direct, remote worldwide'],
+]
 
-const AboutSection = () => {
+export default function AboutSection() {
+  const [ref, visible] = useReveal()
+
   return (
-    <section id="about" className="about-section">
-      <div className="about-container">
-        <div className="about-left">
-          <div className="about-image-wrapper">
-            <div className="about-bg-circle"></div>
-            <img src={muthuAbout} alt="Muthu" className="about-image" loading="lazy" decoding="async" />
-          </div>
-        </div>
-
-        <div className="about-right">
-          <span className="about-label">{aboutData.label}</span>
-          <h2 className="about-title">{aboutData.title}</h2>
-          
-          {aboutData.paragraphs && aboutData.paragraphs.map((p, idx) => (
-            <p key={idx} className="about-text">{p}</p>
+    <section id="about" ref={ref} className={`reveal-section ${visible ? 'is-visible' : 'is-hidden'}`}>
+      <div className="about-intro">
+        <h2 className="folio-title">I’m <span>Muthu.</span></h2>
+        <p>I’m a full-stack developer based in Tamil Nadu, India. I design in Figma, build interfaces with React and use Spring Boot for the work behind the scenes.</p>
+        <p>My first question is always what you want a visitor to do. That answer shapes the layout, from the first headline to the enquiry form.</p>
+        <dl className="about-facts">
+          {highlights.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
           ))}
-          
-          {aboutData.portfolioLink && (
-            <button className="about-btn wib-btn-primary">
-              <a href={aboutData.portfolioLink} target='_blank' rel="noopener noreferrer">
-                View Portfolio
-              </a>
-            </button>
-          )}
-        </div>
+        </dl>
+        <a className="folio-button" href="https://muthukumaran-portfolio.web.app" target="_blank" rel="noreferrer">
+          View my portfolio <Arrow />
+        </a>
+      </div>
+      <div className="about-portrait">
+        <img src={portrait} alt="Muthukumaran, independent web developer" loading="lazy" />
+        <span>Full-stack developer</span>
       </div>
     </section>
-  );
-};
-
-export default AboutSection;
+  )
+}

@@ -1,43 +1,26 @@
-import React from 'react';
-import './Footer.css';
-import logo from '../assets/logo.webp';
+import { Arrow } from './NaveBar'
+import './Footer.css'
 
-const Footer = () => {
+export default function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-container">
-        <div className="footer-left">
-          <div className="footer-logo">
-            <img src={logo} alt="Logo" loading="lazy" decoding="async" />
-            <div className="footer-logo-text">
-              <h2>MUTHU</h2>
-              <p>Freelancing</p>
-            </div>
-          </div>
-          <p className="footer-motto">
-            Crafting scalable fullstack solutions and intuitive user designs to grow your online footprint.
-          </p>
-        </div>
-
-        <div className="footer-right">
-            <h4>Quick Links</h4>
-            <div className="footer-nav">
-              <a href="#hero">Home</a>
-              <a href="#projects">Projects</a>
-              <a href="#about">About</a>
-              <a href="#services">Services</a>
-              <a href="#reviews">Reviews</a>
-              <a href="#contact">Contact</a>
-            </div>
-        </div>
+      <a className="studio-mark" href="#hero" aria-label="Muthu home">
+        <img src="/muthu.svg" alt="" width="36" height="36" />
+        MUTHU
+      </a>
+      <div className="footer-nav">
+        <a href="#hero">Home</a>
+        <a href="#projects">Work</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#reviews">Process</a>
+        <a href="#contact">Contact</a>
       </div>
-      
+      <a className="footer-up" href="#hero" aria-label="Back to top"><Arrow down /></a>
       <div className="footer-bottom">
-        <p>{new Date().getFullYear()} Muthu Freelancing. All rights reserved.</p>
-        <p>Designed and Built with React JS &amp; Spring Boot</p>
+        <p>© {new Date().getFullYear()} Muthu Freelancing</p>
+        <p>Designed and built by Muthukumaran</p>
       </div>
     </footer>
-  );
-};
-
-export default Footer;
+  )
+}

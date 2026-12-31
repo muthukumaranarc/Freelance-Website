@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { createProject, updateProject } from '../../api/client';
 import './AdminProjectEdit.css';
 

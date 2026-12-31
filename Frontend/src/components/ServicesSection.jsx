@@ -1,65 +1,39 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { categories, planURL } from '../data/enquiry';
 import { servicesData } from '../data/servicesData';
+import { useReveal } from '../hooks/useReveal';
 import './ServicesSection.css';
 
 const ServicesSection = () => {
-  const [activeCategory, setActiveCategory] = useState('Business');
+  const [sectionRef, visible] = useReveal();
+  const [params] = useSearchParams();
   const navigate = useNavigate();
-
-  const handleProceed = (e, planDetails) => {
-    e.preventDefault();
-    navigate('/setup', { state: { category: activeCategory, plan: planDetails } });
-  };
-
-  const getIndicatorPosition = () => {
-    switch(activeCategory) {
-      case 'Business': return '0%';
-      case 'Personal': return '100%';
-      case 'Custom': return '200%';
-      default: return '0%';
-    }
-  };
+  const category = params.get('category');
+  const activeCategory = categories.includes(category) ? category : 'Business';
 
   return (
     <section id="services" className="services-section">
-      <div className="services-header-wrapper">
+      <div ref={sectionRef} className={`services-header-wrapper reveal-section ${visible ? 'is-visible' : 'is-hidden'}`}>
         <div className="services-header">
-          <span className="services-badge">My Services</span>
-          <h2 className="services-title">Tailored Solutions for Your Project</h2>
+          <h2 className="services-title">Website plans</h2>
           <p className="services-desc">
-            Choose a service plan that matches your project requirements. From modern UI design implementations to robust fullstack platforms, I deliver quality on-time.
+            Fixed prices are in Indian rupees (INR), plus domain charges. For international projects, larger builds or full-stack web apps, <a href="#contact">discuss a custom project</a>.
           </p>
 
           <div className="services-toggle-container">
-            <div className="services-toggle-bar">
-              <div 
-                className="toggle-indicator" 
-                style={{ transform: `translateX(${getIndicatorPosition()})` }}
-              ></div>
-              <button 
-                className={`toggle-btn ${activeCategory === 'Business' ? 'active' : ''}`}
-                onClick={() => setActiveCategory('Business')}
-              >
-                Business
-              </button>
-              <button 
-                className={`toggle-btn ${activeCategory === 'Personal' ? 'active' : ''}`}
-                onClick={() => setActiveCategory('Personal')}
-              >
-                Personal
-              </button>
-              <button 
-                className={`toggle-btn ${activeCategory === 'Custom' ? 'active' : ''}`}
-                onClick={() => setActiveCategory('Custom')}
-              >
-                Custom
-              </button>
+            <div className="services-toggle-bar" role="group" aria-label="Plan category">
+              <div className="toggle-indicator" style={{ transform: 'translateX(' + categories.indexOf(activeCategory) * 100 + '%)' }} />
+              {categories.map(name => (
+                <button type="button" key={name} aria-pressed={name === activeCategory}
+                  className={'toggle-btn' + (name === activeCategory ? ' active' : '')}
+                  onClick={() => navigate('/?category=' + name + '#services', { replace: true })}>
+                  {name}
+                </button>
+              ))}
             </div>
           </div>
         </div>
-        
-        {/* Floating Box positioned relative to the full wrapper width to align with the cards */}
+
         <div className="pay-after-box">
           <div className="shield-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -75,9 +49,9 @@ const ServicesSection = () => {
       </div>
 
       <div className="services-cards-wrapper">
-        <div className={`services-cards ${activeCategory === 'Custom' ? 'custom-layout' : ''}`}>
+        <div key={activeCategory} className={`services-cards ${activeCategory === 'Custom' ? 'custom-layout' : ''}`}>
           {servicesData[activeCategory] && servicesData[activeCategory].map((service, index) => (
-            <div key={index} className="service-card">
+            <article key={service.title} className="service-card" style={{ '--stagger': index }}>
               <div className="card-header">
                 <h3 className="service-title-text">{service.title}</h3>
                 <p className="service-card-desc">{service.desc}</p>
@@ -89,16 +63,17 @@ const ServicesSection = () => {
                 </div>
               </div>
 
-              <button className="service-btn" onClick={(e) => handleProceed(e, service)}>
+              <Link className="service-btn" to={planURL(activeCategory, service)}
+                aria-label={service.buttonText + ' with ' + activeCategory + ' ' + service.title}>
                 {service.buttonText}
-              </button>
+              </Link>
 
               <div className="features-section">
                 <h4 className="features-title">{service.featuresTitle}</h4>
                 <ul className="service-features-list">
                   {service.features.map((feature, idx) => (
                     <li key={idx}>
-                      <span className="check-icon">
+                      <span className="check-icon" aria-hidden="true">
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M20 6L9 17l-5-5" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
@@ -108,7 +83,7 @@ const ServicesSection = () => {
                   ))}
                 </ul>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
